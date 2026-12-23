@@ -1,4 +1,4 @@
-"""Export every voice call to Aisha into docs/transcripts.json for the call page.
+"""Export every voice call (caller lines in Roman letters) to Aisha into docs/transcripts.json for the call page.
 
 Run after each test call:  python scripts/export_transcripts.py
 Reads the Bolna key from .env (never printed). Hides any phone number that is
@@ -7,6 +7,7 @@ not a mock test number (test numbers start 91000) and any non-test last-4 digits
 import json, re, urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
+from roman import roman
 
 ROOT = Path(__file__).resolve().parent.parent
 env = dict(l.strip().split('=', 1) for l in open(ROOT / '.env', encoding='utf-8') if '=' in l and not l.startswith('#'))
@@ -20,6 +21,7 @@ LESSONS = {
     'e975a190': ['"Ji, aage boliye" looped: never repeat the same line.', 'Talked over the caller inside a number: wait for the full number.', 'Gave her own cable advice: go to the ticket question instead.'],
     '1102be18': ['Counted digits and kept asking: read the number back and let the caller confirm.', 'Switched to English late: one language per reply, switch at once.'],
     'b1c1ab60': ['"I don\'t have feelings" sounded robotic: answer small talk warmly, like a person.'],
+    'f63a7686': ['A long reply was split by the voice engine and sounded broken: keep replies short (voice buffer 150 → 250).', 'Read out data balance after verification: never read data, plan or date unless data is used up.', 'Said "digits don\'t match" after only 2 digits, without checking: wait for all 4 and let the tool decide.'],
     '047cf22e': ['Single words cut her off and she restarted: needs 3 words to interrupt.', 'Answered noise with "didn\'t understand": repeat the question briefly instead.', 'Number came in odd pieces: collect it as 5 + 5.'],
 }
 
@@ -43,7 +45,7 @@ for n, e in enumerate(calls, 1):
     turns = []
     for t in (d.get('progression') or {}).get('transcript', []):
         if t.get('kind') == 'message':
-            turns.append({'who': 'caller' if t['role'] == 'user' else 'aisha', 'text': mask(t['text']),
+            turns.append({'who': 'caller' if t['role'] == 'user' else 'aisha', 'text': mask(roman(t['text'])),
                           'dropped': bool(t.get('not_sent_to_agent'))})
         elif t.get('kind') == 'function_call':
             turns.append({'who': 'tool', 'text': t['tool_name'].replace('custom_task_', '').replace('_', ' ')})

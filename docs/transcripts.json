@@ -12,7 +12,7 @@
    },
    {
     "who": "caller",
-    "text": "पिन कोड।",
+    "text": "pin code.",
     "dropped": false
    },
    {
@@ -22,7 +22,7 @@
    },
    {
     "who": "caller",
-    "text": "मेरा इंटरनेट सुबह से नहीं चल रहा है।",
+    "text": "mera internet subah se nahi chal raha hai.",
     "dropped": false
    },
    {
@@ -32,7 +32,7 @@
    },
    {
     "who": "caller",
-    "text": "जी जी।",
+    "text": "ji ji.",
     "dropped": false
    },
    {
@@ -42,7 +42,7 @@
    },
    {
     "who": "caller",
-    "text": "तो।",
+    "text": "to.",
     "dropped": true
    },
    {
@@ -57,17 +57,17 @@
    },
    {
     "who": "caller",
-    "text": "हाँ।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हाँ।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "पिन कोड।",
+    "text": "pin code.",
     "dropped": false
    },
    {
@@ -77,7 +77,7 @@
    },
    {
     "who": "caller",
-    "text": "साथ में बैठ सकते हो। हां।",
+    "text": "sath men baith sakte ho. haan.",
     "dropped": false
    },
    {
@@ -137,7 +137,7 @@
    },
    {
     "who": "caller",
-    "text": "मेरा इंटरनेट सुबह से नहीं चल रहा है।",
+    "text": "mera internet subah se nahi chal raha hai.",
     "dropped": false
    },
    {
@@ -147,12 +147,12 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "9100000000।",
+    "text": "9100000000.",
     "dropped": true
    },
    {
@@ -162,7 +162,7 @@
    },
    {
     "who": "caller",
-    "text": "9100000000। तो।",
+    "text": "9100000000. to.",
     "dropped": false
    },
    {
@@ -172,12 +172,12 @@
    },
    {
     "who": "caller",
-    "text": "91000।",
+    "text": "91000.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "नहीं, ये गलत नंबर है।",
+    "text": "nahi, ye galat number hai.",
     "dropped": false
    },
    {
@@ -187,12 +187,12 @@
    },
    {
     "who": "caller",
-    "text": "6।",
+    "text": "6.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": false
    },
    {
@@ -207,7 +207,7 @@
    },
    {
     "who": "caller",
-    "text": "204।",
+    "text": "204.",
     "dropped": true
    },
    {
@@ -217,7 +217,7 @@
    },
    {
     "who": "caller",
-    "text": "अच्छा।",
+    "text": "achchha.",
     "dropped": false
    },
    {
@@ -232,7 +232,7 @@
    },
    {
     "who": "caller",
-    "text": "91000।",
+    "text": "91000.",
     "dropped": false
    },
    {
@@ -242,7 +242,7 @@
    },
    {
     "who": "caller",
-    "text": "डबल 0।",
+    "text": "double 0.",
     "dropped": false
    },
    {
@@ -252,7 +252,7 @@
    },
    {
     "who": "caller",
-    "text": "00204।",
+    "text": "00204.",
     "dropped": true
    },
    {
@@ -267,7 +267,7 @@
    },
    {
     "who": "caller",
-    "text": "यस।",
+    "text": "yas.",
     "dropped": false
    },
    {
@@ -277,7 +277,7 @@
    },
    {
     "who": "caller",
-    "text": "3388।",
+    "text": "3388.",
     "dropped": false
    },
    {
@@ -314,12 +314,12 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "मैंने चेक कर लिया है।",
+    "text": "mainne chek kar liya hai.",
     "dropped": false
    },
    {
@@ -329,7 +329,7 @@
    },
    {
     "who": "caller",
-    "text": "मुझे ग्रीन केबल मिल नहीं रहा है।",
+    "text": "mujhe green cable mil nahi raha hai.",
     "dropped": false
    },
    {
@@ -339,12 +339,12 @@
    },
    {
     "who": "caller",
-    "text": "हाँ।",
+    "text": "haan.",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "आप।",
+    "text": "aap.",
     "dropped": true
    },
    {
@@ -354,12 +354,12 @@
    },
    {
     "who": "caller",
-    "text": "आप टिकट रेज़ कर दीजिए।",
+    "text": "aap ticket rez kar dijie.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "कर दीजिए प्लीज।",
+    "text": "kar dijie please.",
     "dropped": true
    },
    {
@@ -373,12 +373,12 @@
    },
    {
     "who": "caller",
-    "text": "मुझे।",
+    "text": "mujhe.",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "ह्यूमन।",
+    "text": "hyuman.",
     "dropped": true
    },
    {
@@ -388,12 +388,12 @@
    },
    {
     "who": "caller",
-    "text": "कॉल चाहिए।",
+    "text": "call chahie.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "नहीं, मुझे ह्यूमन कॉल चाहिए।",
+    "text": "nahi, mujhe hyuman call chahie.",
     "dropped": false
    },
    {
@@ -403,7 +403,7 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": false
    },
    {
@@ -443,7 +443,7 @@
    },
    {
     "who": "caller",
-    "text": "मेरा मोबाइल डेटा बंद हो गया आयशा, कैन यू हेल्प मी विद दैट?",
+    "text": "mera mobile data band ho gaya Aisha, kain you help mi vid dait?",
     "dropped": false
    },
    {
@@ -453,12 +453,12 @@
    },
    {
     "who": "caller",
-    "text": "तो।",
+    "text": "to.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां जी।",
+    "text": "haan ji.",
     "dropped": true
    },
    {
@@ -468,7 +468,7 @@
    },
    {
     "who": "caller",
-    "text": "[caller's own number hidden]।",
+    "text": "[caller's own number hidden].",
     "dropped": false
    },
    {
@@ -478,17 +478,17 @@
    },
    {
     "who": "caller",
-    "text": "जैसे कि।",
+    "text": "jaise ki.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "नहीं, नहीं, फाइबर।",
+    "text": "nahi, nahi, fiber.",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "6।",
+    "text": "6.",
     "dropped": true
    },
    {
@@ -498,12 +498,12 @@
    },
    {
     "who": "caller",
-    "text": "हाँ, ये सही नंबर है।",
+    "text": "haan, ye sahi number hai.",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "चलो।",
+    "text": "chalo.",
     "dropped": true
    },
    {
@@ -513,32 +513,32 @@
    },
    {
     "who": "caller",
-    "text": "सही।",
+    "text": "sahi.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "ठीक है।",
+    "text": "theek hai.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "[hidden]।",
+    "text": "[hidden].",
     "dropped": true
    },
    {
@@ -548,17 +548,17 @@
    },
    {
     "who": "caller",
-    "text": "कितना?",
+    "text": "kitna?",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "कितना? ठीक है।",
+    "text": "kitna? theek hai.",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "सॉरी, क्या बोला आपने?",
+    "text": "sorry, kya bola aapne?",
     "dropped": false
    },
    {
@@ -568,7 +568,7 @@
    },
    {
     "who": "caller",
-    "text": "[hidden]।",
+    "text": "[hidden].",
     "dropped": false
    },
    {
@@ -578,7 +578,7 @@
    },
    {
     "who": "caller",
-    "text": "जी।",
+    "text": "ji.",
     "dropped": true
    },
    {
@@ -592,7 +592,7 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": false
    },
    {
@@ -768,7 +768,7 @@
    },
    {
     "who": "caller",
-    "text": "हाय आयशा।",
+    "text": "hi Aisha.",
     "dropped": false
    },
    {
@@ -778,7 +778,7 @@
    },
    {
     "who": "caller",
-    "text": "मेरा इंटरनेट नहीं चल रहा है।",
+    "text": "mera internet nahi chal raha hai.",
     "dropped": false
    },
    {
@@ -788,22 +788,22 @@
    },
    {
     "who": "caller",
-    "text": "एटी फाइव।",
+    "text": "eti five.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "तो।",
+    "text": "to.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "एटी फाइव। तो। तो।",
+    "text": "eti five. to. to.",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "19000।",
+    "text": "19000.",
     "dropped": true
    },
    {
@@ -813,12 +813,12 @@
    },
    {
     "who": "caller",
-    "text": "[hidden]।",
+    "text": "[hidden].",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "[caller's own number hidden]।",
+    "text": "[caller's own number hidden].",
     "dropped": true
    },
    {
@@ -828,12 +828,12 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "मैंने अभी-अभी आपको पूरा मोबाइल नंबर दिया है मेरा।",
+    "text": "mainne abhi-abhi aapko pura mobile number diya hai mera.",
     "dropped": false
    },
    {
@@ -843,12 +843,12 @@
    },
    {
     "who": "caller",
-    "text": "ठीक।",
+    "text": "theek.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "9100000204।",
+    "text": "9100000204.",
     "dropped": false
    },
    {
@@ -858,12 +858,12 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां जी।",
+    "text": "haan ji.",
     "dropped": false
    },
    {
@@ -873,17 +873,17 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "3 जी पैक है।",
+    "text": "3 ji pack hai.",
     "dropped": false
    },
    {
@@ -893,22 +893,22 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "3।",
+    "text": "3.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "3388।",
+    "text": "3388.",
     "dropped": false
    },
    {
@@ -922,7 +922,7 @@
    },
    {
     "who": "caller",
-    "text": "हाँ।",
+    "text": "haan.",
     "dropped": true
    },
    {
@@ -941,7 +941,7 @@
    },
    {
     "who": "caller",
-    "text": "ठीक है।",
+    "text": "theek hai.",
     "dropped": true
    },
    {
@@ -950,7 +950,7 @@
    },
    {
     "who": "caller",
-    "text": "अच्छा।",
+    "text": "achchha.",
     "dropped": true
    },
    {
@@ -960,22 +960,22 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": false
    },
    {
     "who": "caller",
-    "text": "कुछ भी नहीं पता पड़ रहा है।",
+    "text": "kuchh bhi nahi pata par raha hai.",
     "dropped": false
    },
    {
@@ -985,22 +985,22 @@
    },
    {
     "who": "caller",
-    "text": "ठीक।",
+    "text": "theek.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "नहीं चल रहा, इसलिए तो कॉल किया है मैंने आपको।",
+    "text": "nahi chal raha, islie to call kiya hai mainne aapko.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": true
    },
    {
     "who": "caller",
-    "text": "नहीं चल रहा, इसलिए तो कॉल किया है मैंने आपको। हां। हां।",
+    "text": "nahi chal raha, islie to call kiya hai mainne aapko. haan. haan.",
     "dropped": false
    },
    {
@@ -1010,7 +1010,7 @@
    },
    {
     "who": "caller",
-    "text": "पिन कोड।",
+    "text": "pin code.",
     "dropped": false
    },
    {
@@ -1020,7 +1020,7 @@
    },
    {
     "who": "caller",
-    "text": "हां।",
+    "text": "haan.",
     "dropped": false
    },
    {
@@ -1121,5 +1121,514 @@
    "Answered noise with \"didn't understand\": repeat the question briefly instead.",
    "Number came in odd pieces: collect it as 5 + 5."
   ]
+ },
+ {
+  "n": 6,
+  "id": "f63a7686",
+  "when": "23 Dec, 13:01 IST",
+  "seconds": 173,
+  "turns": [
+   {
+    "who": "aisha",
+    "text": "Hello, welcome to Airtel! Mera naam Aisha hai, main aapki AI assistant hoon. Ye call record ho rahi hai. Main aaj aapki kya help kar sakti hoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Hello Ayesha, hear me yourself.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Oh, I hear you loud and clear! What seems to be the problem with your internet today?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "So. So I",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, I didn't catch that, could you",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "It is not working for me, can you please check?",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Oh, that's annoying! Oh, your internet isn't working. Don't worry, I'll check right away. Please tell me your Airtel mobile number in two parts. First, the first 5 digits?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "It is not.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Not good.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Fiber.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, I need the first 5 digits of your Airtel mobile number to check your internet. Could you please tell me those?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "000.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Theek hai.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Xstream.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Xstream.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91000",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Okay, I am waiting for the first 5 digits of your Airtel mobile number. Could you please tell me those?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "91 Triple 0.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Okay, you said 9 1 0 0 0. And the last 5 digits?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "00201.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Your number is 9 1 0 0 0 0 0 2 0 1. Is that the right number?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Haan ji.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Could you give me the last four digits of your account number?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "4 8.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Those digits don't match. Could you check and tell me your last four digits again?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "48.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "48. X21.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Those digits don't match. Could you check and tell me your last four digits again?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "4.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "8.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "4. 8. Two. 1.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Thank you. One second, I'm checking your account.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "tool",
+    "text": "verify account"
+   },
+   {
+    "who": "caller",
+    "text": "Okay.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Thank you, Rohit. You have [hidden] GB of data left on your Airtel Xstream Fiber 100 plan, which is valid till Friday, 15 January. Let me see if there's any network issue in your area.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "tool",
+    "text": "check outage"
+   },
+   {
+    "who": "aisha",
+    "text": "Rohit, there's no problem with your router. The internet is down in Koramangala, Bengaluru because of a fiber cut on the main line. It should be fixed by 6 PM today. Is there anything else I can help you with?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Okay.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "No, thank you.",
+    "dropped": false
+   },
+   {
+    "who": "event",
+    "text": "Hangup decided"
+   },
+   {
+    "who": "aisha",
+    "text": "You're welcome, Rohit! Thank you for calling Airtel. Take care!",
+    "dropped": false
+   },
+   {
+    "who": "event",
+    "text": "Hangup queued"
+   },
+   {
+    "who": "event",
+    "text": "Participant disconnected"
+   }
+  ],
+  "lessons": [
+   "A long reply was split by the voice engine and sounded broken: keep replies short (voice buffer 150 → 250).",
+   "Read out data balance after verification: never read data, plan or date unless data is used up.",
+   "Said \"digits don't match\" after only 2 digits, without checking: wait for all 4 and let the tool decide."
+  ]
+ },
+ {
+  "n": 7,
+  "id": "fec343fb",
+  "when": "23 Dec, 13:08 IST",
+  "seconds": 38,
+  "turns": [
+   {
+    "who": "aisha",
+    "text": "Hello, welcome to Airtel! Mera naam Aisha hai, main aapki AI assistant hoon. Ye call record ho rahi hai. Main aaj aapki kya help kar sakti hoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "haan.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "hi Aisha, may data iz yuzd ap. kya aap meri madad kar sakte hain?",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "hi Aisha, may data iz yuzd ap. kya aap meri madad kar sakte hain? karti hain.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Oh, ye toh pareshani wali baat hai. Aapka data khatam ho gaya hai, main check karti hoon. Achha, internet nahi chal raha hai. Don't worry, main abhi check karti hoon. Aapka Airtel mobile number 5-5 digits mein bataiye. Pehle, pehle 5 digits?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "nahi.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "pin code hai.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "theek hai.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, pehle 5 digits?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "haan.",
+    "dropped": true
+   },
+   {
+    "who": "event",
+    "text": "Participant disconnected"
+   }
+  ],
+  "lessons": []
+ },
+ {
+  "n": 8,
+  "id": "d3aa3464",
+  "when": "23 Dec, 13:10 IST",
+  "seconds": 85,
+  "turns": [
+   {
+    "who": "aisha",
+    "text": "Hello, welcome to Airtel! Mera naam Aisha hai, main aapki AI assistant hoon. Ye call record ho rahi hai. Main aaj aapki kya help kar sakti hoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "mere lain aur cable chek men pholt hai. haan.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Oh no, that's annoying. Could you please tell me your Airtel mobile number in two parts? First, the first 5 digits?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "1 se dekho.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "10 rupye.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "haan.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "haan.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "sab bat bat mat karo jo log nine one triple ziro.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, pehle 5 digits phir se bataiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "double.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "91.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "000.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, baaki 5 digits?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "00.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "204.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, baaki 5 digits?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "theek hai.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, main samajh nahi paayi, ek baar phir bataiye? Pehle 5 digits?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "ji, luk point.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "bol diya, nahi kar pa rahe.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, pehle 5 digits",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "phir to bahut der ho jaegi, phir pata nahi chalega. ya.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "jan, ab brek ho raha hai. ja ja ja, tu brek andar se.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Oh, ye toh pareshani",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "andar enive jyada log nahi hain.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "kaphi der se bahar hai.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, pehle 5 digits phir se bataiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "achchha.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "nahi aaya.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, pehle 5 digits phir se bataiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Yes, I will close.",
+    "dropped": false
+   },
+   {
+    "who": "event",
+    "text": "Participant disconnected"
+   }
+  ],
+  "lessons": []
  }
 ]

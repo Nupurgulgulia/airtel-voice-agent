@@ -46,7 +46,7 @@
               "language": "hi"
             },
             "stream": true,
-            "buffer_size": 150,
+            "buffer_size": 250,
             "audio_format": "wav"
           },
           "input": {

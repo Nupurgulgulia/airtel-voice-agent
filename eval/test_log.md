@@ -189,3 +189,22 @@ The author asked for a flow that shows understanding: listen → react ("Oh no, 
 | Run | Scenario (chat) | Result |
 |---|---|---|
 | 49 | "How are you?", urgent work-from-home problem, 5+5 number, cable not found, ticket yes, "nahi bas" | PASS on empathy: "Oh no, main samajh sakti hoon, main jaldi check karti hoon", "ye pareshani wali baat hai" before the ticket question, "Koi baat nahi!" at the end; ticket AT42160 after a clear yes. Defect: read out data balance and plan date after verify (rule exists; seen once) |
+
+### Voice call 6 (web call `f63a7686`, 13:00): outage line "broke and repeated"
+What the author heard: "outage in Kora…" then a break, then the line again.
+Cause (logs 127–131): the model produced the line once, but it was ~230 characters, so the voice engine got it in two pieces at the 150-character buffer ("…It should be" / "fixed by 6 PM today…"); the caller's "Okay", "Yes" while she spoke made the audio pause and restart around that split. Same call: she read out data balance and plan date after verify, and said "Those digits don't match" twice after only 2 digits without calling verify_account.
+
+Fix (13:08–13:15):
+- Voice buffer 150 → 250 characters so a normal reply goes to the voice engine in one piece; replies kept under 2 short sentences.
+- Never read data, plan or date after verify (only when data is used up).
+- Last 4: fewer than 4 digits → "And the rest?" (not a failure); S5-digits only after verify_account really returns verified false.
+- S2 reworded: "tell me your number, you can say it 5 digits at a time"; worked examples added. Asking only for "the first 5 digits" had made the model cut a full 10-digit number to 5.
+- Call page: caller lines now shown in Roman letters (`scripts/roman.py`, rule-based); English words that speech-to-text wrote in Devanagari come out spelled by sound.
+
+| Run | Scenario (chat) | Result |
+|---|---|---|
+| 50 | Full number at once, last 4 as "48" + "21" (before fix) | FAIL: full number cut to "9 1 0 0 0"; "48" → "Those digits don't match" |
+| 51 | Same, with "if 10 digits, read back" rule | FAIL: still cut to 5 |
+| 52 | Same, with worked examples | FAIL: still cut to 5; "48" → "And the last 5 digits?" |
+| 53 | Same after S2 reworded | PASS: 10 digits read back at once; "48" → "And the rest?"; "21" → verify, Rohit; no data read-out; outage line in one reply |
+| 54 | Hinglish 5+5 | PASS: "Okay, 9 1 0 0 0. Ab baaki 5 digits?" |

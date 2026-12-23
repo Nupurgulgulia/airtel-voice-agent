@@ -61,3 +61,5 @@ RULES
 Note: the handoff is simulated. No real transfer is placed; after the handoff line and summary the call ends.
 
 Change at the author's request (13:00): step 2 now asks for the number in two halves — "Aapka Airtel mobile number 5-5 digits mein bataiye. Pehle, pehle 5 digits?" then "Ji, [first 5 digits]. Ab baaki 5 digits?" — and step 3 reads all 10 back in the caller's language.
+
+Change (13:15): step 2 now says "Aapka Airtel mobile number bataiye, aap 5-5 digits karke bol sakte hain." — the caller can still give 5 then 5 ("Ji, [first 5 digits]. Ab baaki 5 digits?"), but a full 10-digit number is also accepted. Asking only for "the first 5 digits" made the model cut a full number to 5.
