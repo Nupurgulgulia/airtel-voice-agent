@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Aisha · Airtel internet support voice agent (demo)</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#16181d;line-height:1.5}
+  h1{font-size:28px;margin-bottom:4px} .sub{color:#5b6170;margin-top:0}
+  .card{border:1px solid #e3e6ee;border-radius:12px;padding:20px;margin:20px 0;background:#f7f9fd}
+  table{border-collapse:collapse;width:100%;font-size:15px} td,th{border-bottom:1px solid #e3e6ee;padding:8px;text-align:left}
+  .note{font-size:13px;color:#5b6170}
+</style>
+</head>
+<body>
+<h1>Call Aisha</h1>
+<p class="sub">Airtel internet support voice agent · built on Bolna · English and Hindi</p>
+
+<div class="card">
+  <b>How to call:</b> click the call button at the bottom right, allow the microphone, and say your internet is not working.
+  Use headphones in a quiet room for the best result.
+</div>
+
+<h3>Test accounts (mock data)</h3>
+<table>
+  <tr><th>Mobile</th><th>Last 4</th><th>What happens</th></tr>
+  <tr><td>9100000204</td><td>3388</td><td>Line fault → self-fix → P2 ticket after your yes</td></tr>
+  <tr><td>9100000201</td><td>4821</td><td>Area outage, fix time given</td></tr>
+  <tr><td>9100000202</td><td>1137</td><td>Data used up, plan date, offer of a human</td></tr>
+  <tr><td>9100000999</td><td>any</td><td>Unknown number</td></tr>
+</table>
+
+<p class="note">Case study for Mesa School. Mock API and mock data. Not affiliated with or endorsed by Airtel.
+<a href="docs/deck.html">Pitch deck</a> · <a href="https://github.com/Nupurgulgulia/airtel-voice-agent">Code</a></p>
+
+<!-- public-key is a Bolna widget key (pk_...): it is made to sit in page HTML and can only start web calls on this site, within the key's limits. -->
+<bolna-widget
+  agent-id="9c207c70-dfb7-4a34-b442-9b0cd3104a5c"
+  public-key="pk_16ab5c13cf0e8962c2e95c71b33ecb62"
+  variant="pill">
+</bolna-widget>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>

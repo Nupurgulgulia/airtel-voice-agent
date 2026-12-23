@@ -8,7 +8,7 @@ Inbound Bolna voice agent for the Mesa School MRS #4 case study: a customer call
 - **Pitch deck:** [docs/deck.html](docs/deck.html) (published on GitHub Pages)
 - **Eval set (test cases):** [eval/eval_set.md](eval/eval_set.md)
 - **Test log (pass/fail, latency):** [eval/test_log.md](eval/test_log.md)
-- **Web call link:** [to be added]
+- **Web call link:** https://nupurgulgulia.github.io/airtel-voice-agent/call.html
 
 ## What is in this repo (the "one pager" folder)
 | File | What it is |
