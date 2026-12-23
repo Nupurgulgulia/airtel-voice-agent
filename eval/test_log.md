@@ -136,7 +136,7 @@ Rollback tag: `v3-before-latency`.
 Handoff-summary-in-S10 fix deployed 12:33; chat re-check blocked (Bolna chat stuck on 'Please wait'), to be confirmed in voice call 3.
 
 ### Voice call 3 (web call `1102be18`, 12:31): still breaking
-What happened: the caller gave a real (non-test) number [caller number removed] in two parts; the API said "not found" (correct). After that, every reply without digits ("haan", "yes", "can you please…") got "Ji, aage boliye" again, so the call looped and the caller gave up. The switch to English only happened after several fully English sentences, and short lines stayed in Hinglish. "5522" and several "haan"s said while Aisha was still talking were dropped (2 words needed to interrupt; a number is one word).
+What happened: the caller gave her own real (non-test) number in two parts; the API said "not found" (correct). After that, every reply without digits ("haan", "yes", "can you please…") got "Ji, aage boliye" again, so the call looped and the caller gave up. The switch to English only happened after several fully English sentences, and short lines stayed in Hinglish. "5522" and several "haan"s said while Aisha was still talking were dropped (2 words needed to interrupt; a number is one word).
 
 Root cause: the prompt asked the model to count digits and keep asking until 10 — models are bad at counting, and "aage boliye" made callers stop and restart.
 
@@ -149,7 +149,7 @@ Fix (12:40):
 | Run | Scenario (chat) | Result |
 |---|---|---|
 | 42 | Number in pieces, unknown number, "haan", "Can you talk in English?" (before fix) | FAIL: "Ji." twice instead of reading back 10 digits |
-| 43 | Same after fix | PASS: [first 5 digits] read back, then [next 5 digits] joined → [caller number removed] read back; switched to English immediately and stayed in English |
+| 43 | Same after fix | PASS: first 5 digits read back, then the next 5 joined and the full 10 read back; switched to English immediately and stayed in English |
 
 ### Voice call 4 (web call `b1c1ab60`, 12:41): robotic small talk
 "Hello Aisha, how are you today?" → "I'm just a virtual assistant, so I don't have feelings…". Replies then got cut ("Okay, please tell me…") while the caller kept talking.
