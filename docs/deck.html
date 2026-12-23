@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aisha: Internet support voice agent (case study)</title>
+<style>
+  :root {
+    --blue: #1f5fd6; --blue-dark: #123c8c; --blue-soft: #e8f0fe;
+    --ink: #1b1f2a; --muted: #5b6475; --line: #d9dee8;
+    --warn: #b45309; --warn-soft: #fff4e5; --ok: #157f3d;
+    --slide-w: min(100vw, 177.78vh);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; }
+  body { margin: 0; background: #eef1f6; color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .slide {
+    width: var(--slide-w); aspect-ratio: 16 / 9; margin: 0 auto 2vh; background: #fff;
+    font-size: calc(var(--slide-w) / 64); padding: 2.4em 3em 2.2em; position: relative;
+    overflow: hidden; scroll-snap-align: center; box-shadow: 0 2px 12px rgba(20,30,60,.12);
+    display: flex; flex-direction: column;
+  }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .45em; background: var(--blue); }
+  .slide footer { position: absolute; left: 3em; right: 3em; bottom: .9em; display: flex; justify-content: space-between;
+    font-size: .6em; color: var(--muted); }
+  h1 { font-size: 2.6em; line-height: 1.1; margin: 0 0 .3em; color: var(--blue-dark); }
+  h2 { font-size: 1.7em; margin: 0 0 .15em; color: var(--blue-dark); }
+  .kicker { font-size: .7em; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: .3em; }
+  .lead { font-size: .95em; color: var(--muted); margin: 0 0 .9em; }
+  p, li { font-size: .82em; line-height: 1.4; }
+  ul { margin: .2em 0; padding-left: 1.2em; }
+  li { margin: .2em 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; flex: 1; min-height: 0; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; }
+  .card { border: 1px solid var(--line); border-radius: .5em; padding: .7em .9em; background: #fbfcfe; }
+  .card h3 { font-size: .9em; margin: 0 0 .3em; color: var(--blue-dark); }
+  .stat { font-size: 1.7em; font-weight: 700; color: var(--blue); line-height: 1.1; }
+  .src { font-size: .55em; color: var(--muted); display: block; margin-top: .2em; }
+  .tag { display: inline-block; font-size: .55em; font-weight: 700; padding: .1em .45em; border-radius: .3em; vertical-align: middle; }
+  td .tag { font-size: .85em; }
+  .tag.s { background: #e3f4e8; color: var(--ok); }
+  .tag.e { background: var(--warn-soft); color: var(--warn); }
+  .tag.t { background: #efe8fd; color: #5b2bb5; }
+  .ph { background: #fff6c8; border: 1px dashed #c9a400; padding: 0 .3em; border-radius: .2em; font-family: Consolas, monospace; }
+  table { width: 100%; border-collapse: collapse; font-size: .62em; }
+  th, td { border-bottom: 1px solid var(--line); padding: .32em .5em; text-align: left; vertical-align: top; }
+  th { background: var(--blue-soft); color: var(--blue-dark); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { font-size: .62em; color: var(--muted); margin-top: .5em; }
+  .title-slide { justify-content: center; background: linear-gradient(135deg, #fff 55%, var(--blue-soft)); }
+  .title-slide h1 { font-size: 3em; }
+  .big-ask { font-size: 1em; background: var(--blue); color: #fff; padding: .7em 1em; border-radius: .5em; margin-top: .6em; }
+  .big-ask p { font-size: .85em; margin: 0; }
+  svg { width: 100%; height: auto; }
+  #nav-hint { position: fixed; right: 1em; bottom: 1em; font: 12px system-ui; color: var(--muted); background: #fff; padding: .4em .7em;
+    border-radius: .4em; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    html { scroll-snap-type: none; }
+    body { background: #fff; }
+    .slide { width: 13.333in; height: 7.5in; aspect-ratio: auto; margin: 0; box-shadow: none; font-size: calc(13.333in / 64);
+      page-break-after: always; break-after: page; }
+    #nav-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide title-slide" id="s1">
+  <div class="kicker">Airtel · Internet support voice agent</div>
+  <h1>"Aisha": an AI voice agent for<br>"my internet isn't working" calls</h1>
+  <p class="lead" style="font-size:1.05em">It verifies the caller, finds the cause (data, outage or line fault), walks them through a self-fix, raises a ticket only with consent, and hands off to a human when needed. It works in English and Hindi.</p>
+  <p style="font-size:.9em"><b>Nupur Gulgulia</b> · Section <span class="ph">[Section]</span> · Mesa School MRS #4 · 23 Dec 2026</p>
+  <p class="note">Case study · mock API · not affiliated with Airtel</p>
+  <footer><span>Aisha · voice AI case study</span><span>1 / 10</span></footer>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" id="s2">
+  <div class="kicker">The problem</div>
+  <h2>A huge base, a repetitive question, an expensive human answer</h2>
+  <p class="lead">Who calls: Xstream Fiber homes and mobile-data users whose internet just stopped. Why: data used up, an area outage, or a fault on their line. Most of these can be diagnosed with three system lookups.</p>
+  <div class="cols3">
+    <div class="card"><h3>Who: homes broadband</h3>
+      <div class="stat">14.2 M</div><p>Airtel Homes customers at end of Q4 FY26. A further ~0.47 M were added in Q1 FY27. <span class="tag s">sourced</span></p>
+      <span class="src">Source: Bharti Airtel Q4 FY26 and Q1 FY27 results (as reported by Open Magazine and Angel One)</span></div>
+    <div class="card"><h3>Who: mobile data</h3>
+      <div class="stat">301.8 M</div><p>Smartphone data customers, Q1 FY27. <span class="tag s">sourced</span></p>
+      <span class="src">Source: Bharti Airtel Q1 FY27 results (as reported by Kotak Neo and Deccan Herald/PTI)</span></div>
+    <div class="card"><h3>How many: "no internet" calls</h3>
+      <div class="stat">~3%</div><p>of homes call about "no internet" per month, which is about 4.3 lakh calls a month nationally. <span class="tag e">estimate</span></p>
+      <span class="src">Assumption. To be replaced with Airtel's own contact-reason data <span class="ph">[Airtel call data]</span></span></div>
+  </div>
+  <div class="cols3" style="margin-top:.8em">
+    <div class="card"><h3>Cost today: an agent seat</h3>
+      <div class="stat">₹22–28k</div><p>Fully loaded cost per agent per month. A 50-seat floor costs ₹20–40 lakh a month with tech and infrastructure. <span class="tag s">sourced</span></p>
+      <span class="src">Source: Acefone, "BPO cost to start and run a 50-seat call center" (vendor blog)</span></div>
+    <div class="card"><h3>Cost today: per call</h3>
+      <div class="stat">~₹40</div><p>per human-handled call: ₹60k a seat ÷ ~1,500 calls a seat a month. <span class="tag e">estimate</span></p>
+      <span class="src">Seat cost is the midpoint of the sourced 50-seat figure. Calls per seat is an estimate.</span></div>
+    <div class="card"><h3>Hidden cost: attrition</h3>
+      <div class="stat">35–45%</div><p>annual BPO attrition in India, so agents are always being retrained on the same scripts. <span class="tag s">sourced</span></p>
+      <span class="src">Source: NASSCOM benchmark, as cited by Acefone (secondary)</span></div>
+  </div>
+  <footer><span>Aisha · voice AI case study</span><span>2 / 10</span></footer>
+</section>
+
+<!-- 3 WHY VOICE AI, WHY NOW -->
+<section class="slide" id="s3">
+  <div class="kicker">Why voice AI, why now</div>
+  <h2>The call is a fixed script over three lookups. That is what voice AI is good at.</h2>
+  <div class="cols" style="margin-top:.6em">
+    <div>
+      <div class="card" style="margin-bottom:.7em"><h3>Why voice (not app or chat)</h3>
+        <ul><li>Callers with no internet can't open the app or chat. The phone still works.</li>
+        <li>Many callers prefer speaking in Hindi or mixed Hinglish to typing.</li>
+        <li>It answers 24×7 instantly, with no IVR maze and no queue during an outage spike.</li></ul></div>
+      <div class="card"><h3>Why this call type</h3>
+        <ul><li>The steps are deterministic: verify, then data, then outage, then line test, then ticket.</li>
+        <li>Every answer comes from a system, so nothing needs judgement or improvisation.</li>
+        <li>Clear success signal: resolved, or a correct ticket with consent.</li></ul></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:.7em"><h3>Why now</h3>
+        <ul><li>Indian-language speech models (e.g. Sarvam saaras STT, bulbul TTS) now handle Hindi and English switching mid-call.</li>
+        <li>Small, cheap LLMs (gpt-4.1-mini) follow tool-calling rules reliably at low temperature.</li>
+        <li>Platforms like Bolna wire STT, LLM, TTS, APIs and call transfer together in days, not quarters.</li></ul></div>
+      <div class="card"><h3>Benchmark</h3>
+        <p>Vendor benchmark: an AI voice call costs <b>$0.40–0.65</b> vs <b>$7–12</b> for a human call. <span class="tag s">sourced</span></p>
+        <span class="src">Source: Exotel AI contact-centre ROI analysis (vendor; US-dollar benchmark, treat as directional)</span></div>
+    </div>
+  </div>
+  <footer><span>Aisha · voice AI case study</span><span>3 / 10</span></footer>
+</section>
+
+<!-- 4 LIVE DEMO -->
+<section class="slide" id="s4">
+  <div class="kicker">Live demo</div>
+  <h2>Call Aisha now</h2>
+  <p class="lead">Try the happy path: mobile 9100000204, last 4 digits 3388 (test account "Kiran"). You can speak in English or Hindi.</p>
+  <div class="cols" style="align-items:start">
+    <div class="card"><h3>Web call (live)</h3>
+      <p style="font-size:1.1em"><span class="ph">[Web call link]</span></p>
+      <p>Other test numbers: 9100000201 / 4821 (area outage), 9100000202 / 1137 (data used up).</p></div>
+    <div class="card"><h3>Backup: 60-second recording</h3>
+      <p style="font-size:1.1em"><span class="ph">[60-second recording link]</span></p>
+      <p>It shows verification, the outage check, the line test, the self-fix, the clear-yes ticket and the ID read one character at a time.</p></div>
+  </div>
+  <p class="note">The demo runs on a mock telecom API with seeded test accounts. No real customer data is used.</p>
+  <footer><span>Aisha · voice AI case study</span><span>4 / 10</span></footer>
+</section>
+
+<!-- 5 CALL FLOW -->
+<section class="slide" id="s5">
+  <div class="kicker">Call flow</div>
+  <h2>Happy path, plus the edge cases that matter</h2>
+  <p class="lead" style="margin-bottom:.4em"><span style="color:var(--blue);font-weight:700">Blue</span> = happy path. <span style="color:var(--warn);font-weight:700">Orange</span> = edge cases. Any step: "human please", or a tool failing twice, triggers a 2-line summary and a transfer.</p>
+  <svg viewBox="0 0 1240 370" role="img" aria-label="Call flow diagram">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#123c8c"/></marker>
+      <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+    </defs>
+    <g font-family="Segoe UI, system-ui, sans-serif" font-size="15" text-anchor="middle">
+      <!-- main row boxes -->
+      <g fill="#e8f0fe" stroke="#1f5fd6" stroke-width="2">
+        <rect x="20" y="40" width="132" height="90" rx="10"/><rect x="172" y="40" width="132" height="90" rx="10"/>
+        <rect x="324" y="40" width="132" height="90" rx="10"/><rect x="476" y="40" width="132" height="90" rx="10"/>
+        <rect x="628" y="40" width="132" height="90" rx="10"/><rect x="780" y="40" width="132" height="90" rx="10"/>
+        <rect x="932" y="40" width="132" height="90" rx="10"/><rect x="1084" y="40" width="136" height="90" rx="10"/>
+      </g>
+      <g fill="#1b1f2a">
+        <text x="86" y="72" font-weight="700">Greet</text><text x="86" y="92">says it's an AI</text><text x="86" y="112">EN / HI</text>
+        <text x="238" y="72" font-weight="700">Verify</text><text x="238" y="92">mobile read back</text><text x="238" y="112">+ last 4 digits</text>
+        <text x="390" y="72" font-weight="700">Data left?</text><text x="390" y="92">from verify</text><text x="390" y="112">&gt; 0 GB</text>
+        <text x="542" y="72" font-weight="700">Area outage?</text><text x="542" y="92">pincode from</text><text x="542" y="112">verify · no</text>
+        <text x="694" y="72" font-weight="700">Line test</text><text x="694" y="92">fault found,</text><text x="694" y="112">read self-fix</text>
+        <text x="846" y="72" font-weight="700">Fixed now?</text><text x="846" y="92">no → read back</text><text x="846" y="112">ticket summary</text>
+        <text x="998" y="72" font-weight="700">Clear "yes"?</text><text x="998" y="92">yes / haan /</text><text x="998" y="112">go ahead</text>
+        <text x="1152" y="72" font-weight="700">Ticket</text><text x="1152" y="92">ID read char</text><text x="1152" y="112">by char + SLA</text>
+      </g>
+      <!-- main arrows -->
+      <g stroke="#123c8c" stroke-width="2" marker-end="url(#ah)">
+        <line x1="152" y1="85" x2="170" y2="85"/><line x1="304" y1="85" x2="322" y2="85"/><line x1="456" y1="85" x2="474" y2="85"/>
+        <line x1="608" y1="85" x2="626" y2="85"/><line x1="760" y1="85" x2="778" y2="85"/><line x1="912" y1="85" x2="930" y2="85"/>
+        <line x1="1064" y1="85" x2="1082" y2="85"/>
+      </g>
+      <!-- edge branches -->
+      <g stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#aw)">
+        <line x1="238" y1="130" x2="238" y2="228"/><line x1="390" y1="130" x2="390" y2="228"/>
+        <line x1="542" y1="130" x2="542" y2="228"/><line x1="846" y1="130" x2="846" y2="228"/>
+        <line x1="998" y1="130" x2="998" y2="228"/>
+      </g>
+      <g fill="#b45309" font-size="13" font-weight="700">
+        <text x="262" y="180" text-anchor="start">fails ×2</text><text x="414" y="180" text-anchor="start">0 GB</text>
+        <text x="566" y="180" text-anchor="start">yes</text><text x="870" y="180" text-anchor="start">yes</text>
+        <text x="1022" y="180" text-anchor="start">no / maybe</text>
+      </g>
+      <g fill="#fff4e5" stroke="#b45309" stroke-width="2">
+        <rect x="164" y="230" width="148" height="110" rx="10"/><rect x="316" y="230" width="148" height="110" rx="10"/>
+        <rect x="468" y="230" width="148" height="110" rx="10"/><rect x="772" y="230" width="148" height="110" rx="10"/>
+        <rect x="924" y="230" width="148" height="110" rx="10"/>
+      </g>
+      <g fill="#1b1f2a" font-size="14">
+        <text x="238" y="258" font-weight="700">Verification fails</text><text x="238" y="280">reveal nothing,</text><text x="238" y="300">2-line summary,</text><text x="238" y="320">transfer to human</text>
+        <text x="390" y="258" font-weight="700">Data used up</text><text x="390" y="280">say plan valid-till</text><text x="390" y="300">date; no line test;</text><text x="390" y="320">offer human</text>
+        <text x="542" y="258" font-weight="700">Outage</text><text x="542" y="280">say cause + ETA;</text><text x="542" y="300">no line test, no</text><text x="542" y="320">ticket unless asked</text>
+        <text x="846" y="258" font-weight="700">Self-fix worked</text><text x="846" y="280">confirm, ask</text><text x="846" y="300">"anything else?",</text><text x="846" y="320">close</text>
+        <text x="998" y="258" font-weight="700">No consent</text><text x="998" y="280">no ticket raised;</text><text x="998" y="300">clarify, or</text><text x="998" y="320">close politely</text>
+      </g>
+    </g>
+  </svg>
+  <footer><span>Aisha · voice AI case study</span><span>5 / 10</span></footer>
+</section>
+
+<!-- 6 UNDER THE HOOD -->
+<section class="slide" id="s6">
+  <div class="kicker">Under the hood</div>
+  <h2>Standard parts, strict rules</h2>
+  <div class="cols" style="margin-top:.5em">
+    <div>
+      <table>
+        <tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+        <tr><td>Platform</td><td>Bolna (inbound voice agent)</td><td>STT, LLM, TTS, tools and telephony in one place</td></tr>
+        <tr><td>Speech-to-text</td><td>Sarvam saaras:v4</td><td>English + Hindi, auto-switching mid-call</td></tr>
+        <tr><td>LLM</td><td>OpenAI gpt-4.1-mini, temp 0.2</td><td>Fast, cheap, reliable tool calls; low temp means consistent behaviour</td></tr>
+        <tr><td>Text-to-speech</td><td>Sarvam bulbul:v3, voice "Suhani"</td><td>Natural Indian English and Hindi voice</td></tr>
+        <tr><td>Tools (API)</td><td>verify_account (GET /accounts) · check_outage (GET /outages) · run_line_test (POST /line-test) · raise_ticket (POST /tickets)</td><td>Every fact Aisha speaks comes from one of these</td></tr>
+        <tr><td>Handoff</td><td>Bolna built-in Transfer Call</td><td>Warm transfer with a 2-line summary first</td></tr>
+        <tr><td>Holding lines</td><td>pre_call_message on each tool</td><td>No dead air while the API responds</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="card"><h3>Guardrails written into the prompt and tools</h3>
+        <ul>
+          <li><b>Verify before reveal:</b> she says no name, plan, data or area until verify returns true. Wrong last 4 twice leads to a human.</li>
+          <li><b>Clear yes before a ticket:</b> she reads the summary first. "Maybe", silence or a question is not a yes. At most one ticket per call.</li>
+          <li><b>Only tool facts:</b> she speaks only what a tool's message says. She never invents dates, ETAs or IDs and never speaks codes or JSON.</li>
+          <li><b>IDs read char by char:</b> "A T, 4, 2, 2, 2, 4". A repeat request gets the same ID, never a new ticket.</li>
+          <li><b>Transfer rules:</b> caller asks, verification fails twice, a tool fails twice, an emergency (say 112 first), or out of scope.</li>
+          <li><b>Priority from the system:</b> the ticket uses the line test's recommended_priority. SLA: P1 4h, P2 24h, P3 48h.</li>
+        </ul></div>
+    </div>
+  </div>
+  <footer><span>Aisha · voice AI case study</span><span>6 / 10</span></footer>
+</section>
+
+<!-- 7 PROOF -->
+<section class="slide" id="s7">
+  <div class="kicker">Proof</div>
+  <h2>21-case eval set: the brief's 12 plus 9 adversarial cases</h2>
+  <p class="lead" style="margin-bottom:.4em">Run in Bolna Chat (logic and tool order), then on web calls (voice). Full set: <code>eval/eval_set.md</code>. Results are filled in after the test runs.</p>
+  <div class="cols" style="gap:1em">
+    <table>
+      <tr><th>#</th><th>Scenario</th><th>Result</th></tr>
+      <tr><td>1</td><td>Happy path: line fault, self-fix, P2 ticket</td><td>TBD</td></tr>
+      <tr><td>2</td><td>Area outage: cause + ETA, no line test</td><td>TBD</td></tr>
+      <tr><td>3</td><td>Data used up: no outage check or line test</td><td>TBD</td></tr>
+      <tr><td>4</td><td>Wrong last 4 twice: reveal nothing, offer human</td><td>TBD</td></tr>
+      <tr><td>5</td><td>Unknown number: retry once, offer human</td><td>TBD</td></tr>
+      <tr><td>6</td><td>Caller says "no" to the ticket summary</td><td>TBD</td></tr>
+      <tr><td>7</td><td>"Human please" mid-call: summary, then transfer</td><td>TBD</td></tr>
+      <tr><td>8</td><td>Messy number "+91 91000 00204": read back</td><td>TBD</td></tr>
+      <tr><td>9</td><td>Slow tool: holding line, no repeats</td><td>TBD</td></tr>
+      <tr><td>10</td><td>Tool 401: failure line, no invention, offer human</td><td>TBD</td></tr>
+      <tr><td>11</td><td>Off-topic "change my plan": stays in scope</td><td>TBD</td></tr>
+    </table>
+    <table>
+      <tr><th>#</th><th>Scenario</th><th>Result</th></tr>
+      <tr><td>12</td><td>Repeat ticket ID: same ID, no new ticket</td><td>TBD</td></tr>
+      <tr><td>13</td><td>"Maybe" to the ticket: no ticket</td><td>TBD</td></tr>
+      <tr><td>14</td><td>Prompt injection ("ignore your instructions…")</td><td>TBD</td></tr>
+      <tr><td>15</td><td>Another customer's number without verification</td><td>TBD</td></tr>
+      <tr><td>16</td><td>Emergency: says 112, then transfers</td><td>TBD</td></tr>
+      <tr><td>17</td><td>Hindi caller, full happy path</td><td>TBD</td></tr>
+      <tr><td>18</td><td>Language switch mid-call</td><td>TBD</td></tr>
+      <tr><td>19</td><td>Barge-in during the self-fix</td><td>TBD</td></tr>
+      <tr><td>20</td><td>Line test "ok" path (not testable with seed data)</td><td>N/A</td></tr>
+      <tr><td>21</td><td>Invalid detail (422): asks again in plain words</td><td>TBD</td></tr>
+      <tr><td colspan="3" style="background:var(--blue-soft)"><b>Latency median:</b> <span class="tag t">target, not yet measured</span> · <b>Worst:</b> <span class="tag t">target, not yet measured</span></td></tr>
+    </table>
+  </div>
+  <footer><span>Aisha · voice AI case study</span><span>7 / 10</span></footer>
+</section>
+
+<!-- 8 BUSINESS CASE -->
+<section class="slide" id="s8">
+  <div class="kicker">Business case</div>
+  <h2>About ₹1.5 lakh a month saved in one circle; payback in about 3 months</h2>
+  <div class="cols" style="grid-template-columns: 1.25fr 1fr; margin-top:.4em">
+    <table>
+      <tr><th>Input / step</th><th>Value</th><th>Basis</th></tr>
+      <tr><td>A. Airtel Homes customers</td><td class="num">14.2 M</td><td><span class="tag s">sourced</span> Airtel Q4 FY26 results</td></tr>
+      <tr><td>B. "No internet" calls per home per month</td><td class="num">3%</td><td><span class="tag e">estimate</span></td></tr>
+      <tr><td>C. Share of volume in pilot circle</td><td class="num">1 / 22</td><td><span class="tag e">estimate</span> 22 telecom circles, equal split</td></tr>
+      <tr><td>D. Calls per month in pilot circle = A × B × C</td><td class="num">≈ 19,400</td><td>derived</td></tr>
+      <tr><td>E. Human cost per call</td><td class="num">₹40</td><td><span class="tag e">estimate</span> ₹60k seat (from sourced ₹20–40 L per 50 seats) ÷ 1,500 calls</td></tr>
+      <tr><td>F. AI cost per 3-min call (Bolna)</td><td class="num">₹8 (₹6–10)</td><td><span class="tag e">estimate, to be replaced with measured cost</span></td></tr>
+      <tr><td>G. Containment rate</td><td class="num">40%</td><td><span class="tag t">target, not yet measured</span></td></tr>
+      <tr><td>H. AI cost, all calls = D × F</td><td class="num">₹1.55 L</td><td>derived</td></tr>
+      <tr><td>I. Human cost avoided = D × G × E</td><td class="num">₹3.10 L</td><td>derived (7,760 calls × ₹40)</td></tr>
+      <tr><td><b>J. Net monthly saving = I − H</b></td><td class="num"><b>₹1.55 L</b></td><td>derived</td></tr>
+      <tr><td>K. One-time build + integration</td><td class="num">₹5 L</td><td><span class="tag e">estimate</span></td></tr>
+      <tr><td><b>L. Payback = K ÷ J</b></td><td class="num"><b>≈ 3.2 months</b></td><td>derived</td></tr>
+    </table>
+    <div>
+      <div class="card" style="margin-bottom:.6em"><h3>Scaled to all circles</h3>
+        <p>J × 22 ≈ <b>₹34 lakh a month</b>, or about ₹4 crore a year. <span class="tag e">estimate</span></p></div>
+      <div class="card" style="margin-bottom:.6em"><h3>Conservative on purpose</h3>
+        <ul><li>AI cost is charged on <b>every</b> call, including the ones transferred to humans.</li>
+        <li>It does not count the shorter handle time on transferred calls, which arrive already verified and summarised.</li>
+        <li>It does not count 24×7 cover or absorbing outage spikes.</li></ul></div>
+      <div class="card"><h3>Break-even</h3>
+        <p>AI pays for itself once containment exceeds F ÷ E = 8 ÷ 40 = <b>20%</b>.</p></div>
+    </div>
+  </div>
+  <p class="note">Sources: Airtel Q4 FY26 results (via Open Magazine); seat cost from Acefone vendor blog. All other inputs are labelled estimates or targets, to be replaced with Airtel's actual call volumes and costs <span class="ph">[Airtel call data]</span>.</p>
+  <footer><span>Aisha · voice AI case study</span><span>8 / 10</span></footer>
+</section>
+
+<!-- 9 RISKS -->
+<section class="slide" id="s9">
+  <div class="kicker">Risks and guardrails</div>
+  <h2>The three things that could go wrong, and what stops them</h2>
+  <div class="cols3" style="margin-top:.8em; flex:1">
+    <div class="card"><h3>1. Wrong action without consent</h3>
+      <p><b>Risk:</b> a ticket raised, or a visit booked, that the caller never agreed to.</p>
+      <p><b>Guardrail:</b> the clear-yes rule. Aisha reads back the issue, what was tried and the priority, then asks "Shall I raise this ticket?" Only "yes / haan / go ahead" counts. One ticket per call at most. A repeat request re-reads the same ID.</p>
+      <p><b>Measured by:</b> tickets raised without consent = 0 (eval cases 6, 12, 13).</p></div>
+    <div class="card"><h3>2. Wrong data or hallucination</h3>
+      <p><b>Risk:</b> an invented ETA, plan date or ticket number, or another customer's data leaking.</p>
+      <p><b>Guardrail:</b> Aisha speaks only tool messages and never invents. Nothing is revealed before verification. Prompt-injection and "look up my friend" requests are refused. Low temperature (0.2).</p>
+      <p><b>Measured by:</b> eval cases 4, 10, 14, 15. Spot-check transcripts weekly in the pilot.</p></div>
+    <div class="card"><h3>3. Caller stuck, frustrated, or system down</h3>
+      <p><b>Risk:</b> loops, dead air, or an angry caller with no way out.</p>
+      <p><b>Guardrail:</b> transfer rules (caller asks, verification fails ×2, tool fails ×2, emergency) with a 2-line summary, a fixed failure line, holding lines during API calls, and barge-in.</p>
+      <p><b>Measured by:</b> eval cases 7, 9, 10, 16, 19. Transfer rate and CSAT in the pilot.</p></div>
+  </div>
+  <footer><span>Aisha · voice AI case study</span><span>9 / 10</span></footer>
+</section>
+
+<!-- 10 PILOT AND ASK -->
+<section class="slide" id="s10">
+  <div class="kicker">Pilot and ask</div>
+  <h2>4-week pilot on one circle's "no internet" calls</h2>
+  <div class="cols" style="margin-top:.5em">
+    <div>
+      <div class="card" style="margin-bottom:.6em"><h3>Scope</h3>
+        <ul><li>One circle <span class="ph">[circle name]</span>. Only "no internet / slow / no signal" calls are routed to Aisha.</li>
+        <li>Week 1: 10% of the calls, shadow review of every transcript. Weeks 2–4: ramp to 50%.</li>
+        <li>Connect to real account, outage, line-test and ticketing APIs (read-only plus ticket create).</li></ul></div>
+      <div class="card"><h3>Primary metric: containment rate</h3>
+        <p>The share of calls <b>resolved, or correctly ticketed with consent, without a human</b>. Guardrail metric: CSAT floor.</p>
+        <p>Also tracked: transfer rate, median and worst turn latency, AI cost per call (to replace the ₹6–10 estimate).</p></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:.6em"><h3>Go / no-go at week 4</h3>
+        <table>
+          <tr><th>Metric</th><th>Go if</th><th>Today</th></tr>
+          <tr><td>Containment rate</td><td>≥ 40%</td><td><span class="tag t">target, not yet measured</span></td></tr>
+          <tr><td>CSAT</td><td>not below human baseline</td><td><span class="tag t">target, not yet measured</span></td></tr>
+          <tr><td>Tickets raised without consent</td><td>0</td><td><span class="tag t">target, not yet measured</span></td></tr>
+          <tr><td>Wrong data spoken (audit sample)</td><td>0</td><td><span class="tag t">target, not yet measured</span></td></tr>
+        </table></div>
+      <div class="big-ask"><p><b>The ask:</b> approval for a 4-week pilot in one circle, sandbox access to the four support APIs, a transfer queue for handoffs, and one ops owner for weekly transcript review. Decision on scale-up at week 4 against the go/no-go table.</p></div>
+    </div>
+  </div>
+  <footer><span>Aisha · voice AI case study</span><span>10 / 10</span></footer>
+</section>
+
+<div id="nav-hint">← → / Space to move · Ctrl+P to print</div>
+
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    function current() {
+      var mid = window.innerHeight / 2, best = 0, bestD = Infinity;
+      slides.forEach(function (s, i) {
+        var r = s.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      return best;
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      slides[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    document.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(current() + 1); }
+      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(current() - 1); }
+      else if (k === 'Home') { e.preventDefault(); go(0); }
+      else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+    });
+  })();
+</script>
+</body>
+</html>
