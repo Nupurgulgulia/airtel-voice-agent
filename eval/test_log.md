@@ -180,3 +180,12 @@ Fix (12:58–13:03):
 | 46 | Hinglish 5+5 with "pin code" between halves | Halves joined and read back correctly, but "pin code" got "Sorry, main samajh nahi paayi" → stricter noise rule |
 | 47 | English 5+5 | PASS: "Okay, 9 1 0 0 0. And the last 5 digits?" → all 10 read back in English |
 | 48 | Hinglish 5+5 with "pin code" (after fix) | PASS: "Ji, baaki 5 digits?", first half kept, 10 digits read back |
+
+### Empathy flow and lessons (13:02)
+The author asked for a flow that shows understanding: listen → react ("Oh no, I'm so sorry…") → pause where the caller needs time → solve, or hand off to a human when Aisha can't. Added to the prompt:
+- EMPATHY FLOW table: for each stage, what to listen for, a one-line reaction, and the next step (problem told, upset caller, giving digits, waiting for a check, cause found, self-fix, fixed, not fixed / can't solve → ticket or HANDOFF).
+- LESSONS FROM REAL CALLS: one line per mistake seen in voice calls 1–5, so the same mistake is not repeated. The call page shows the same lessons under each transcript (`scripts/export_transcripts.py` → `docs/transcripts.json`, run after every test call).
+
+| Run | Scenario (chat) | Result |
+|---|---|---|
+| 49 | "How are you?", urgent work-from-home problem, 5+5 number, cable not found, ticket yes, "nahi bas" | PASS on empathy: "Oh no, main samajh sakti hoon, main jaldi check karti hoon", "ye pareshani wali baat hai" before the ticket question, "Koi baat nahi!" at the end; ticket AT42160 after a clear yes. Defect: read out data balance and plan date after verify (rule exists; seen once) |

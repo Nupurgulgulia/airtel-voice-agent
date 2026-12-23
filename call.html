@@ -5,33 +5,195 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Call Aisha · Airtel internet support voice agent (demo)</title>
 <style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#16181d;line-height:1.5}
-  h1{font-size:28px;margin-bottom:4px} .sub{color:#5b6170;margin-top:0}
-  .card{border:1px solid #e3e6ee;border-radius:12px;padding:20px;margin:20px 0;background:#f7f9fd}
-  table{border-collapse:collapse;width:100%;font-size:15px} td,th{border-bottom:1px solid #e3e6ee;padding:8px;text-align:left}
-  .note{font-size:13px;color:#5b6170}
+  :root{
+    --red:#E40000; --red-deep:#B30000; --red-soft:#FF4D4D;
+    --ink:#1A1A1A; --muted:#5E5E66; --glass:rgba(255,255,255,.55); --line:rgba(255,255,255,.7);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);line-height:1.5;min-height:100vh;
+    background:radial-gradient(1100px 700px at 10% -10%,#ffd5d5 0%,transparent 60%),
+               radial-gradient(900px 600px at 110% 20%,#ffe3e3 0%,transparent 55%),
+               radial-gradient(800px 700px at 40% 120%,#ffcaca 0%,transparent 60%),#fff5f5;}
+  /* floating blobs behind the glass */
+  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;animation:float 18s ease-in-out infinite}
+  .b1{width:380px;height:380px;background:var(--red);top:-120px;left:-100px}
+  .b2{width:300px;height:300px;background:#ff7a7a;bottom:-80px;right:-60px;animation-delay:-6s}
+  .b3{width:220px;height:220px;background:#ffb3b3;top:45%;left:55%;animation-delay:-12s}
+  @keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+
+  /* intro: logo zooms in, then the page appears */
+  #intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--red-deep));
+    animation:introOut .6s ease 2.3s forwards}
+  #intro .mark{animation:zoom 1.6s cubic-bezier(.2,.9,.25,1.2) both;text-align:center;color:#fff}
+  #intro .mark svg{width:140px;height:140px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.25))}
+  #intro .mark .word{font-size:44px;font-weight:700;letter-spacing:.5px;margin-top:8px}
+  #intro .mark .tag{opacity:.85;font-size:15px}
+  @keyframes zoom{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+  @keyframes introOut{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+  main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:36px 20px 120px;opacity:0;animation:rise .8s ease 2.5s forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){#intro{display:none}main{opacity:1;animation:none}.blob{animation:none}}
+
+  .glass{background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 40px rgba(180,0,0,.10);padding:26px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  header svg{width:46px;height:46px;flex:none}
+  header h1{font-size:30px;margin:0;line-height:1.1}
+  header p{margin:2px 0 0;color:var(--muted)}
+  .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-bottom:20px}
+  @media (max-width:760px){.hero{grid-template-columns:1fr}}
+  .call h2{margin:0 0 8px;font-size:22px}
+  .pulse{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;
+    box-shadow:0 0 0 0 rgba(228,0,0,.5);animation:pulse 2s infinite;margin:10px 0 12px}
+  @keyframes pulse{70%{box-shadow:0 0 0 16px rgba(228,0,0,0)}100%{box-shadow:0 0 0 0 rgba(228,0,0,0)}}
+  .steps{margin:0;padding-left:20px;color:#333} .steps li{margin:4px 0}
+  h3{margin:0 0 12px;font-size:18px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid rgba(228,0,0,.12)} th{color:var(--red-deep);font-weight:600}
+  code{background:rgba(228,0,0,.08);padding:1px 6px;border-radius:6px;font-size:13.5px}
+  section{margin-top:20px}
+
+  /* conversation flow */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:860px){.flow{grid-template-columns:repeat(2,1fr)}}
+  .stage{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+  .stage .n{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-bottom:6px}
+  .stage b{display:block;margin-bottom:4px}
+  .stage .k{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-top:6px}
+  .stage .say{font-style:italic;font-size:13.5px;color:#7a0000}
+  .stage.handoff{background:rgba(228,0,0,.08)}
+
+  /* transcripts */
+  details.call-log{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+  details.call-log summary{cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;list-style:none}
+  details.call-log summary::-webkit-details-marker{display:none}
+  .badge{background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600}
+  .meta{color:var(--muted);font-size:13.5px}
+  .chev{margin-left:auto;transition:transform .2s} details[open] .chev{transform:rotate(90deg)}
+  .convo{padding:4px 16px 16px;display:flex;flex-direction:column;gap:6px}
+  .msg{max-width:78%;padding:8px 12px;border-radius:14px;font-size:14px}
+  .msg.aisha{background:linear-gradient(135deg,var(--red),#ff3b3b);color:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.caller{background:#fff;border:1px solid #eee;align-self:flex-end;border-bottom-right-radius:4px}
+  .msg.dropped{opacity:.5;border-style:dashed}
+  .msg.dropped::after{content:" · not heard by Aisha";font-size:11px;color:var(--muted)}
+  .sys{align-self:center;font-size:12px;color:var(--muted);background:rgba(255,255,255,.7);border-radius:999px;padding:2px 10px}
+  .lessons{margin:0 16px 16px;padding:12px 14px;border-radius:12px;background:rgba(228,0,0,.07);border-left:4px solid var(--red)}
+  .lessons b{color:var(--red-deep)} .lessons ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+  .empty{color:var(--muted)}
+  footer{margin-top:26px;font-size:13px;color:var(--muted);text-align:center}
+  footer a{color:var(--red-deep)}
 </style>
 </head>
 <body>
-<h1>Call Aisha</h1>
-<p class="sub">Airtel internet support voice agent · built on Bolna · English and Hindi</p>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
-<div class="card">
-  <b>How to call:</b> click the call button at the bottom right, allow the microphone, and say your internet is not working.
-  Use headphones in a quiet room for the best result.
+<!-- Aisha's own mark (a speech bubble with a voice wave), drawn in Airtel's red. Not the Airtel logo. -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="#fff"/>
+    <path d="M32 12c-11 0-20 7.6-20 17 0 5.4 3 10.2 7.6 13.3L18 52l9.4-5.6c1.5.3 3 .4 4.6.4 11 0 20-7.6 20-17S43 12 32 12z" fill="#E40000"/>
+    <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M22 29v4"/><path d="M27 25v12"/><path d="M32 21v20"/><path d="M37 25v12"/><path d="M42 29v4"/></g>
+  </symbol>
+</svg>
+
+<div id="intro" aria-hidden="true">
+  <div class="mark">
+    <svg><use href="#mark"/></svg>
+    <div class="word">Aisha</div>
+    <div class="tag">Internet support voice agent · student demo</div>
+  </div>
 </div>
 
-<h3>Test accounts (mock data)</h3>
-<table>
-  <tr><th>Mobile</th><th>Last 4</th><th>What happens</th></tr>
-  <tr><td>9100000204</td><td>3388</td><td>Line fault → self-fix → P2 ticket after your yes</td></tr>
-  <tr><td>9100000201</td><td>4821</td><td>Area outage, fix time given</td></tr>
-  <tr><td>9100000202</td><td>1137</td><td>Data used up, plan date, offer of a human</td></tr>
-  <tr><td>9100000999</td><td>any</td><td>Unknown number</td></tr>
-</table>
+<main>
+  <header>
+    <svg><use href="#mark"/></svg>
+    <div>
+      <h1>Call Aisha</h1>
+      <p>Airtel internet support voice agent · built on Bolna · English and Hinglish</p>
+    </div>
+  </header>
 
-<p class="note">Case study for Mesa School. Mock API and mock data. Not affiliated with or endorsed by Airtel.
-<a href="docs/deck.html">Pitch deck</a> · <a href="https://github.com/Nupurgulgulia/airtel-voice-agent">Code</a></p>
+  <div class="hero">
+    <div class="glass call">
+      <h2>Talk to Aisha now</h2>
+      <div class="pulse">● Use the call button at the bottom right</div>
+      <ol class="steps">
+        <li>Allow the microphone. Headphones in a quiet room work best.</li>
+        <li>Tell her what's wrong, for example <i>"mera internet nahi chal raha"</i>.</li>
+        <li>Give your number in two parts: first 5 digits, pause, last 5 digits.</li>
+        <li>Speak English or Hinglish. She replies in the language you use.</li>
+      </ol>
+    </div>
+    <div class="glass">
+      <h3>Test accounts (mock data)</h3>
+      <table>
+        <tr><th>Mobile</th><th>Last 4</th><th>What happens</th></tr>
+        <tr><td><code>91000 00204</code></td><td><code>3388</code></td><td>Line fault → cable check → ticket</td></tr>
+        <tr><td><code>91000 00201</code></td><td><code>4821</code></td><td>Area outage, fix time</td></tr>
+        <tr><td><code>91000 00202</code></td><td><code>1137</code></td><td>Data used up → human</td></tr>
+        <tr><td><code>91000 00999</code></td><td>any</td><td>Unknown number</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <section class="glass">
+    <h3>How Aisha listens, reacts and solves</h3>
+    <div class="flow">
+      <div class="stage"><div class="n">1</div><b>Listen to the problem</b>
+        <div class="k">Listens for</div>what broke, since when, how it affects you
+        <div class="k">Reacts</div><div class="say">"Oh no, I'm so sorry, bina internet ke sab ruk jaata hai."</div></div>
+      <div class="stage"><div class="n">2</div><b>Take the number, 5 + 5</b>
+        <div class="k">Pauses</div>waits for each half and never talks over digits
+        <div class="k">Says</div><div class="say">"Ji, 9 1 0 0 0. Ab baaki 5 digits?"</div></div>
+      <div class="stage"><div class="n">3</div><b>Confirm and verify</b>
+        <div class="k">Reads back</div>all 10 digits in your language, then asks for the last 4
+        <div class="k">Waiting line</div><div class="say">"Ek second, main aapka account check kar rahi hoon."</div></div>
+      <div class="stage"><div class="n">4</div><b>Find the cause</b>
+        <div class="k">Checks</div>area outage → line test (data balance for mobile)
+        <div class="k">Reacts</div><div class="say">"Achha, problem mil gayi."</div></div>
+      <div class="stage"><div class="n">5</div><b>Fix together</b>
+        <div class="k">Pauses</div>gives you time to check the cable
+        <div class="k">Says</div><div class="say">"Aaram se dekhiye, main yahin hoon."</div></div>
+      <div class="stage"><div class="n">6</div><b>Fixed? Celebrate</b>
+        <div class="k">Reacts</div><div class="say">"Bahut badhiya, khushi hui!"</div>
+        <div class="k">Then</div>asks if there's anything else</div>
+      <div class="stage"><div class="n">7</div><b>Not fixed? Ticket</b>
+        <div class="k">Reacts</div><div class="say">"Sorry, abhi bhi theek nahi hua."</div>
+        <div class="k">Then</div>sums up the problem, raises a ticket only after your clear yes</div>
+      <div class="stage handoff"><div class="n">8</div><b>Can't solve? Human</b>
+        <div class="k">When</div>you ask for one, a recharge or bill, two failed checks, a system error
+        <div class="k">Says</div>the reason and a summary for her colleague, then ends the call (handoff simulated)</div>
+    </div>
+  </section>
+
+  <section class="glass">
+    <h3>Every test call, and what Aisha learned from it</h3>
+    <p class="meta" style="margin-top:-6px">Pulled from Bolna's call history after each test. Caller lines are what speech-to-text heard. Personal numbers are hidden.</p>
+    <div id="calls"><p class="empty">Loading transcripts…</p></div>
+  </section>
+
+  <footer>
+    Case study for Mesa School. Mock API and mock data. Not affiliated with or endorsed by Airtel.<br>
+    <a href="docs/deck.html">Pitch deck</a> · <a href="https://github.com/Nupurgulgulia/airtel-voice-agent">Code</a>
+  </footer>
+</main>
+
+<script>
+fetch('docs/transcripts.json?v=' + Date.now()).then(r => r.json()).then(calls => {
+  const box = document.getElementById('calls');
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  box.innerHTML = calls.slice().reverse().map((c, i) => `
+    <details class="call-log"${i === 0 ? ' open' : ''}>
+      <summary><span class="badge">Call ${c.n}</span><span class="meta">${esc(c.when)} · ${c.seconds} s</span><span class="chev">›</span></summary>
+      <div class="convo">${c.turns.map(t =>
+        t.who === 'tool' ? `<span class="sys">🔧 ${esc(t.text)}</span>` :
+        t.who === 'event' ? `<span class="sys">${esc(t.text)}</span>` :
+        `<div class="msg ${t.who}${t.dropped ? ' dropped' : ''}">${esc(t.text)}</div>`).join('')}</div>
+      ${c.lessons.length ? `<div class="lessons"><b>What Aisha learned</b><ul>${c.lessons.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
+    </details>`).join('') || '<p class="empty">No calls yet.</p>';
+}).catch(() => { document.getElementById('calls').innerHTML = '<p class="empty">Transcripts could not be loaded.</p>'; });
+</script>
 
 <!-- public-key is a Bolna widget key (pk_...): it is made to sit in page HTML and can only start web calls on this site, within the key's limits. -->
 <bolna-widget

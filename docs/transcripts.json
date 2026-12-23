@@ -1,0 +1,1125 @@
+[
+ {
+  "n": 1,
+  "id": "7d7442b5",
+  "when": "23 Dec, 12:00 IST",
+  "seconds": 58,
+  "turns": [
+   {
+    "who": "aisha",
+    "text": "Hello, welcome to Airtel! Mera naam Aisha hai, main aapki AI assistant hoon. Ye call record ho rahi hai. Main aaj aapki kya help kar sakti hoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "पिन कोड।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Achha, internet",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "मेरा इंटरनेट सुबह से नहीं चल रहा है।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Achha, internet nahi chal raha hai. Don't worry, main abhi check karti hoon. Aapka Airtel mobile",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "जी जी।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Aapka Airtel mobile number bata dijiye, please?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "तो।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "91000000204",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "9 1 0 0 0 0 0 0 2 0 4. Ye sahi",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हाँ।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हाँ।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "पिन कोड।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Aapka",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "साथ में बैठ सकते हो। हां।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Kya aap",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Sorry, you passed it together.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Could you please confirm your Airtel mobile number again, digit by digit?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "No, there is no option C.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "See.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "I’m here to help with your Airtel internet issue. Could you please tell me your Airtel mobile number,",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "event",
+    "text": "Participant disconnected"
+   }
+  ],
+  "lessons": [
+   "Background voices were heard as the caller: test in a quiet room."
+  ]
+ },
+ {
+  "n": 2,
+  "id": "e975a190",
+  "when": "23 Dec, 12:21 IST",
+  "seconds": 212,
+  "turns": [
+   {
+    "who": "aisha",
+    "text": "Hello, welcome to Airtel! Mera naam Aisha hai, main aapki AI assistant hoon. Ye call record ho rahi hai. Main aaj aapki kya help kar sakti hoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "मेरा इंटरनेट सुबह से नहीं चल रहा है।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Achha, internet nahi chal raha hai. Don't worry, main abhi check karti hoon. Aapka Airtel mobile number bata dijiye, please?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "9100000000।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "9100000000। तो।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "9, 1, 0, 0, 0, 0, 0, 0, 0, 0. Ye sahi number hai na?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91000।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "नहीं, ये गलत नंबर है।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye. Aapka sahi Airtel mobile number bata dijiye, please?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "6।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "910000002.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "204।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "अच्छा।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91000000204",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye. Aapka 10-digit Airtel mobile number bata dijiye, please?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91000।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "डबल 0।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye. Aapka poora 10-digit Airtel mobile number bata dijiye, please?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "00204।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "91000000204",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Ye sahi number hai na?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "यस।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Kya aap mujhe apne account number ke last four digits de sakte hain?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "3388।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Thank you. Ek second, main aapka account check kar rahi hoon.",
+    "dropped": false
+   },
+   {
+    "who": "tool",
+    "text": "verify account"
+   },
+   {
+    "who": "aisha",
+    "text": "Main dekhti hoon ki aapke area mein koi network issue toh nahi hai.",
+    "dropped": false
+   },
+   {
+    "who": "tool",
+    "text": "check outage"
+   },
+   {
+    "who": "aisha",
+    "text": "Aapke area mein sab theek hai. Ab main aapki line test kar rahi hoon, thoda time lagega.",
+    "dropped": false
+   },
+   {
+    "who": "tool",
+    "text": "run line test"
+   },
+   {
+    "who": "aisha",
+    "text": "Aapke fiber box mein signal nahi aa raha hai. Kya aap ek baar check kar sakte hain ki green cable tight lagi hai? Aaram se dekhiye, main wait kar rahi hoon.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "मैंने चेक कर लिया है।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Kya ab",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "मुझे ग्रीन केबल मिल नहीं रहा है।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Kya aapne fiber box ke peeche dhyan se dekha hai? Green cable usually doosri cables se alag hoti hai. Kya main ticket raise kar doon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हाँ।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "आप।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Just give me a moment, I'll be back with you.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "आप टिकट रेज़ कर दीजिए।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "कर दीजिए प्लीज।",
+    "dropped": true
+   },
+   {
+    "who": "tool",
+    "text": "raise ticket"
+   },
+   {
+    "who": "aisha",
+    "text": "Ho gaya. Aapka ticket number hai A, T, 4, 8, 3, 0, 3. Hamari team 24 hours ke andar is par kaam karegi. Kya main number repeat karoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "मुझे।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "ह्यूमन।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Kya main aapka ticket number repeat karoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "कॉल चाहिए।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "नहीं, मुझे ह्यूमन कॉल चाहिए।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji bilkul. Aap human se baat karna chahte hain, isliye main aapki call apne human colleague ko transfer kar rahi hoon.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": false
+   },
+   {
+    "who": "event",
+    "text": "Hangup decided"
+   },
+   {
+    "who": "aisha",
+    "text": "Thank you for calling Airtel. Take care!",
+    "dropped": false
+   },
+   {
+    "who": "event",
+    "text": "Hangup queued"
+   },
+   {
+    "who": "event",
+    "text": "Participant disconnected"
+   }
+  ],
+  "lessons": [
+   "\"Ji, aage boliye\" looped: never repeat the same line.",
+   "Talked over the caller inside a number: wait for the full number.",
+   "Gave her own cable advice: go to the ticket question instead."
+  ]
+ },
+ {
+  "n": 3,
+  "id": "1102be18",
+  "when": "23 Dec, 12:31 IST",
+  "seconds": 124,
+  "turns": [
+   {
+    "who": "aisha",
+    "text": "Hello, welcome to Airtel! Mera naam Aisha hai, main aapki AI assistant hoon. Ye call record ho rahi hai. Main aaj aapki kya help kar sakti hoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "मेरा मोबाइल डेटा बंद हो गया आयशा, कैन यू हेल्प मी विद दैट?",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Achha, internet nahi chal raha hai. Don't worry, main abhi check karti hoon. Aapka Airtel mobile number bata dijiye, please?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "तो।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां जी।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "[caller's own number hidden].",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "[caller's own number hidden]।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "[caller's own number hidden]. Ye sahi number",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "जैसे कि।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "नहीं, नहीं, फाइबर।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "6।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हाँ, ये सही नंबर है।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "चलो।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Kya aap mujhe apne account number ke last four digits de sakte hain?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "सही।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "ठीक है।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "[hidden]।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aapke account ke last four digits kya hain?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "कितना?",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "कितना? ठीक है।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "सॉरी, क्या बोला आपने?",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Kya aap mujhe apne account number ke last four digits de sakte hain?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "[hidden]।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Thank you. Ek second, main aapka account check kar rahi hoon.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "जी।",
+    "dropped": true
+   },
+   {
+    "who": "tool",
+    "text": "verify account"
+   },
+   {
+    "who": "aisha",
+    "text": "Ye number mujhe nahi mil raha hai. Kya aap ek baar phir se bata sakte hain?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Can you please give me.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Can you talk in English with me?",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Hello Kiran ji, I will talk in",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Okay, in English.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Okay, please tell me your Airtel mobile number, digit by digit.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Hello.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "3 is the ticket.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "I have already given.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Why do you want?",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "I need your 10-digit Airtel mobile number to verify your account and check your internet issue. Please tell me the full number, digit by digit.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91000000",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aage boliye.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Xstream.",
+    "dropped": true
+   },
+   {
+    "who": "event",
+    "text": "Participant disconnected"
+   }
+  ],
+  "lessons": [
+   "Counted digits and kept asking: read the number back and let the caller confirm.",
+   "Switched to English late: one language per reply, switch at once."
+  ]
+ },
+ {
+  "n": 4,
+  "id": "b1c1ab60",
+  "when": "23 Dec, 12:40 IST",
+  "seconds": 33,
+  "turns": [
+   {
+    "who": "aisha",
+    "text": "Hello, welcome to Airtel! Mera naam Aisha hai, main aapki AI assistant hoon. Ye call record ho rahi hai. Main aaj aapki kya help kar sakti hoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Hello Aisha, how are you today?",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Hello! I'm just a virtual assistant, so I don't have feelings, but I'm here to help you. How can I assist you with your Airtel internet today?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Okay, please tell me",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "I am not asking about Fiber.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sure, could you please tell me what issue you are",
+    "dropped": false
+   },
+   {
+    "who": "event",
+    "text": "Participant disconnected"
+   }
+  ],
+  "lessons": [
+   "\"I don't have feelings\" sounded robotic: answer small talk warmly, like a person."
+  ]
+ },
+ {
+  "n": 5,
+  "id": "047cf22e",
+  "when": "23 Dec, 12:51 IST",
+  "seconds": 228,
+  "turns": [
+   {
+    "who": "aisha",
+    "text": "Hello, welcome to Airtel! Mera naam Aisha hai, main aapki AI assistant hoon. Ye call record ho rahi hai. Main aaj aapki kya help kar sakti hoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हाय आयशा।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Achha,",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "मेरा इंटरनेट नहीं चल रहा है।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Achha, internet nahi chal raha hai. Don't worry, main abhi check karti hoon. Aapka Airtel mobile number bata dijiye,",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "एटी फाइव।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "तो।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "एटी फाइव। तो। तो।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "19000।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, main samajh nahi paayi, ek baar phir bataiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "[hidden]।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "[caller's own number hidden]।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, aap thoda aur digits bata sakte hain? Internet check karne ke liye poora 10-digit number chahiye hota hai.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "मैंने अभी-अभी आपको पूरा मोबाइल नंबर दिया है मेरा।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, main samajh nahi paayi, ek baar phir bataiye? Poora 10-digit number chahiye hota hai, jaise 9 1 5 0 ke baad ke digits bhi bataiye, please.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "ठीक।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "9100000204।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "9 1 0 0 0 0 0 2 0 4. Ye sahi number hai na?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां जी।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Kya aap mujhe apne account number ke last four digits de sakte hain?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "3 जी पैक है।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, main samajh nahi paayi, ek baar phir bataiye? Last four digits chahiye hote hain account number ke, jaise 3 3 8 8.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "3।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "3388।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Thank you. Ek second, main aapka account check kar rahi hoon.",
+    "dropped": false
+   },
+   {
+    "who": "tool",
+    "text": "verify account"
+   },
+   {
+    "who": "caller",
+    "text": "हाँ।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Kiran ji, aapka account verify ho gaya hai. Aapke paas abhi [hidden] GB data bacha hai, aur aapka plan 10 January [hidden] tak valid hai. Main dekhti hoon ki aapke area mein koi network issue toh nahi hai.",
+    "dropped": false
+   },
+   {
+    "who": "tool",
+    "text": "check outage"
+   },
+   {
+    "who": "aisha",
+    "text": "Kiran ji, aapke area Powai, Mumbai mein koi network outage nahi hai. Ab main aapki line test kar rahi hoon, thoda time lagega.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "ठीक है।",
+    "dropped": true
+   },
+   {
+    "who": "tool",
+    "text": "run line test"
+   },
+   {
+    "who": "caller",
+    "text": "अच्छा।",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Aapke fiber box mein signal nahi aa raha hai. Kya aap ek baar check kar sakte hain ki green cable tight lagi hai? Aaram se dekhiye, main wait kar rahi hoon.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "कुछ भी नहीं पता पड़ रहा है।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Oh no, that's annoying. Kya ab internet chal raha hai?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "ठीक।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "नहीं चल रहा, इसलिए तो कॉल किया है मैंने आपको।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "नहीं चल रहा, इसलिए तो कॉल किया है मैंने आपको। हां। हां।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Main note kar rahi hoon ki internet nahi chal raha hai, aur green cable check karne ke baad bhi theek nahi hua. Kya",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "पिन कोड।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, main samajh nahi paayi, ek baar phir bataiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "हां।",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Main note kar",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Why are you breaking it?",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Oh, sorry about that! I was just confirming if you want me to raise a ticket for the internet issue since checking the green cable didn't help. Should I go ahead and raise the ticket for you?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Call transfer.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji bilkul. Aap human se baat karna chahte hain, isliye main aapki call apne human colleague ko transfer kar rahi hoon. Main unhe bata doongi ki internet not working, and green cable checked but still not fixed.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "This.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Xstream.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yeah.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Yes.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "Xstream.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, I didn't catch that, could you say it again?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "Nothing, he transferred the call, no.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "What is.",
+    "dropped": true
+   },
+   {
+    "who": "event",
+    "text": "Hangup decided"
+   },
+   {
+    "who": "aisha",
+    "text": "Thank you for calling Airtel. Take care!",
+    "dropped": false
+   },
+   {
+    "who": "event",
+    "text": "Hangup queued"
+   },
+   {
+    "who": "event",
+    "text": "Participant disconnected"
+   }
+  ],
+  "lessons": [
+   "Single words cut her off and she restarted: needs 3 words to interrupt.",
+   "Answered noise with \"didn't understand\": repeat the question briefly instead.",
+   "Number came in odd pieces: collect it as 5 + 5."
+  ]
+ }
+]
