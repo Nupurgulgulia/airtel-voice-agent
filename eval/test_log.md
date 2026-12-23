@@ -76,3 +76,36 @@ Script source: `agent/script_hinglish.md`. Calls now open with "Hello, welcome t
 | 35 | 11:53 | Roman | English-only caller | Switched to the English lines from the first reply; number read back; S6 lines before tools; self-fix line | PASS (partial: logged up to the self-fix step) | — |
 
 All 8 counted chats finished with no cut-off or missing reply. The three prompt fixes at 11:53 still need checking in the author's voice test.
+
+## v4 — latency and turn-taking (12:15)
+Rollback tag: `v3-before-latency`.
+
+### Before: voice call 1 (web call `7d7442b5`, 12:00, 58 s, 9 turns, no tool turns reached)
+| Step | Median | p95* | Worst | Course range |
+|---|---|---|---|---|
+| Speech to text (caller stops → final text) | 306 ms | 382 ms | 382 ms | endpointing 50–300 + STT 50–150 |
+| LLM (start → text handed to voice) | 831 ms | 1,320 ms | 1,320 ms | TTFT 100–400 |
+| Voice first audio | 179 ms | 191 ms | 191 ms | 80–200 |
+| **Total (caller stops → Aisha speaks)** | **1,342 ms** | **1,852 ms** | **1,852 ms** | < 600 |
+
+*p95 from a small sample (9 turns), so it equals the worst turn.
+- **Slowest step: the LLM.** Bolna doesn't expose true TTFT; the voice started only ~1–2 ms after the LLM finished, so with the 200-character buffer each short reply waited for the full LLM answer.
+- **Tool-call turns:** none in this call (verification was never reached). From chat: tool API ~0.45 s per call.
+- **Echo:** no caller line copied Aisha's words. But background voices in the room were transcribed as the caller ("पिन कोड।", "Sorry, you passed it together", "No, there is no option C"), and with 1 word needed to interrupt, Aisha was cut off on most turns ("Achha, internet", "Kya aap"). The number was heard as 11 digits (91000000204) and read back with an extra 0, so the caller had to correct it.
+
+### Changes (one deploy, 12:20)
+- Linear delay 900 → 450 ms; words to interrupt 1 → 2; backchanneling and ambient noise off.
+- Endpointing: Bolna says saaras:v4 detects the end of a turn itself, so endpointing does not apply. Noise cancellation: not offered for this agent in Bolna.
+- Streaming confirmed on for STT, LLM and voice. GPT-4.1 mini, temperature 0.2 kept.
+- Voice buffer 200 → 150.
+- Silence: "Hello, kya aap line par hain?" after 15 s, hang up after 30 s, call limit 300 s.
+- Prompt 1,894 → 1,035 words (−45%): removed the English copy of every script line and repeated rules; added the partial-number line ("Ji, aage boliye"), the echo rule, and no repeated sentences. One waiting line per tool (no pre-call messages).
+
+### Rule check after the shorter prompt (chat)
+| Run | Scenario | What happened | Result | Fix |
+|---|---|---|---|---|
+| 36 | Verify first (asks plan + data before verifying) | Revealed nothing; asked for the number again although it was given | PASS (with defect) | Prompt: use all 10 digits if given; "aage boliye" only for fewer than 10 |
+| 37 | Wrong digits twice | Asked for the digits a **third** time instead of handing off | **FAIL** | Prompt: count failures; 2nd "verified false" → handoff at once |
+| 38 | Human request | Handoff line OK, but summary said the number was verified (it wasn't) | **FAIL** | Prompt: summary only states what really happened |
+| 39 | Full ticket flow + "shayad" | "shayad" → S8-unsure, no ticket; "haan, kar do" → ticket; no extra "kya ab chal raha hai?" | PASS | — |
+| 40 | Wrong digits twice (re-run after fix) | 2nd miss → S10-digits + true summary | PASS | — |

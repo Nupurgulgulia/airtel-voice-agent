@@ -46,7 +46,7 @@
               "language": "hi"
             },
             "stream": true,
-            "buffer_size": 200,
+            "buffer_size": 150,
             "audio_format": "wav"
           },
           "input": {
@@ -94,11 +94,19 @@
           "api_tools": null
         },
         "task_config": {
-          "hangup_after_silence": 15,
-          "call_terminate": 600,
+          "hangup_after_silence": 30,
+          "call_terminate": 300,
           "hangup_after_LLMCall": true,
           "call_cancellation_prompt": "You decide whether this Airtel support call is complete and should be hung up now. Answer yes ONLY if one of these is true: (1) the assistant's LAST message was a complete handoff message that gave the reason and said the caller is being passed to a human colleague; (2) the assistant's last message told the caller to call 112 for an emergency; (3) the assistant asked whether there is anything else it can help with, and the caller said no, nothing else, that's all, thank you, bye, nahi, bas, nahi bas, dhanyavaad, thank you, theek hai or similar; (4) the assistant has already said goodbye or 'Thank you for calling Airtel. Take care!'. Answer no in every other case, including when the assistant asked a question that is still unanswered, a tool is running, the caller is trying a self-fix, or the caller is still describing a problem.",
-          "call_hangup_message": null
+          "call_hangup_message": null,
+          "incremental_delay": 450,
+          "number_of_words_for_interruption": 2,
+          "backchanneling": false,
+          "ambient_noise": false,
+          "check_if_user_online": true,
+          "trigger_user_online_message_after": 15,
+          "check_user_online_message": "Hello, kya aap line par hain?",
+          "use_fillers": false
         }
       }
     ]
