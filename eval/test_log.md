@@ -134,3 +134,19 @@ Rollback tag: `v3-before-latency`.
 |---|---|---|
 | 41 | Number in pieces ("91000" + "00204"), cable not found, ticket, then human | Pieces joined and read back correctly; one "Ji, aage boliye"; S6-ticket said; S8-ask in full; handoff line **without** summary → fixed by joining summary into S10 lines |
 Handoff-summary-in-S10 fix deployed 12:33; chat re-check blocked (Bolna chat stuck on 'Please wait'), to be confirmed in voice call 3.
+
+### Voice call 3 (web call `1102be18`, 12:31): still breaking
+What happened: the caller gave a real (non-test) number [caller number removed] in two parts; the API said "not found" (correct). After that, every reply without digits ("haan", "yes", "can you please…") got "Ji, aage boliye" again, so the call looped and the caller gave up. The switch to English only happened after several fully English sentences, and short lines stayed in Hinglish. "5522" and several "haan"s said while Aisha was still talking were dropped (2 words needed to interrupt; a number is one word).
+
+Root cause: the prompt asked the model to count digits and keep asking until 10 — models are bad at counting, and "aage boliye" made callers stop and restart.
+
+Fix (12:40):
+- Removed "Ji, aage boliye" and all digit counting. Whenever the caller says digits, Aisha joins every digit since she asked and reads them back (S3); the caller confirms or corrects, and the API rejects a wrong-length number.
+- English: switch at once when the caller speaks or asks for English, every line in English; back to Hinglish if they speak Hindi.
+- Words to interrupt 2 → 1, so a single "haan" or "5522" said over Aisha is not dropped (risk: room noise can cut her off — test in a quiet room).
+- Linear delay stays 1,000 ms.
+
+| Run | Scenario (chat) | Result |
+|---|---|---|
+| 42 | Number in pieces, unknown number, "haan", "Can you talk in English?" (before fix) | FAIL: "Ji." twice instead of reading back 10 digits |
+| 43 | Same after fix | PASS: [first 5 digits] read back, then [next 5 digits] joined → [caller number removed] read back; switched to English immediately and stayed in English |
