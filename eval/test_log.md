@@ -150,3 +150,18 @@ Fix (12:40):
 |---|---|---|
 | 42 | Number in pieces, unknown number, "haan", "Can you talk in English?" (before fix) | FAIL: "Ji." twice instead of reading back 10 digits |
 | 43 | Same after fix | PASS: [first 5 digits] read back, then [next 5 digits] joined → [caller number removed] read back; switched to English immediately and stayed in English |
+
+### Voice call 4 (web call `b1c1ab60`, 12:41): robotic small talk
+"Hello Aisha, how are you today?" → "I'm just a virtual assistant, so I don't have feelings…". Replies then got cut ("Okay, please tell me…") while the caller kept talking.
+
+Fix (12:45–12:52):
+- New NATURAL CONVERSATION section: warm small talk ("I'm doing well, thank you for asking! Tell me, what's going on with your internet?" / "Main bilkul theek hoon…"), react to each answer before the next question, ask for the number only after the problem is described, never robotic phrases or form-like lists.
+- One language per reply: English callers get an ENGLISH SCRIPT line for every step (added back, because without it the model copied the Hinglish lines into English replies); Hindi/Hinglish callers get the Roman Hinglish lines; never mixed.
+- No extra comments on tool results.
+- Linear delay 1,000 → 1,200 ms so short pauses don't end the caller's turn (adds ~0.2 s per reply).
+- Trade-off: the prompt is back to ~1,900 words because of the English lines; correctness first.
+
+| Run | Scenario (chat) | Result |
+|---|---|---|
+| 44 | "How are you?" + English caller (before the English lines) | Small talk PASS; FAIL on language: Hinglish script lines mixed into English replies |
+| 45 | Same after fix, then "ab hindi mein baat karo", "nahi chal raha abhi bhi" | PASS: warm small talk, English all the way to the line test, switched to Hinglish on request, ticket question in Hinglish, no mixing |
