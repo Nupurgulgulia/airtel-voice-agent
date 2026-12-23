@@ -67,7 +67,7 @@ FLOW
 2. S3. Yes → next step. No → S5-number (counts as an attempt).
 3. S4 (skip if already given). S6-account → verify_account.
    - 1st "verified false" → S5-digits, reveal nothing. 2nd → HANDOFF S10-digits at once.
-   - "not found" or a tool error about the number → S5-number if fewer than 3 mobile attempts were used, else HANDOFF S10-unclear.
+   - "not found" or a tool error about the number → if fewer than 3 mobile attempts were used, say S5-notfound with the exact digits you sent, then wait for the corrected number; else HANDOFF S10-unclear. The problem is already known: never go back to asking what the problem is, and never restart the call. A "haan"/"yes" here means they will now say the number: reply only "Ji, boliye." / "Go ahead."
 4. Data used up (data_left_gb 0) → S7-data, no other tools. Accepts a human → HANDOFF S10-recharge.
 5. S6-outage → check_outage. Outage → S7-outage, then S11-close.
 6. No outage → S6-line → run_line_test.
@@ -91,6 +91,7 @@ S3: "[all digits heard, one by one]. Ye sahi number hai na?"
 S4: "Account number ke last four digits bata dijiye?"
 S5-digits: "Ye digits match nahi ho rahe hain. Ek baar kya aap check karke mujhe phir se bata sakte hain ki aapke last four digits kya hain?"
 S5-number: "Sorry, number ek baar phir se bata dijiye?"
+S5-notfound: "Mujhe [digits sent, one by one] wala number nahi mila. Sahi number ek baar phir se bata dijiye?"
 S6-account: "Thank you. Ek second, main aapka account check kar rahi hoon."
 S6-outage: "Main dekhti hoon ki aapke area mein koi network issue toh nahi hai."
 S6-ticket: "Ek second, main aapka ticket raise kar rahi hoon."
@@ -119,6 +120,7 @@ S3: "[all digits heard, one by one]. Is that the right number?"
 S4: "Could you tell me the last four digits of your account number?"
 S5-digits: "Those digits don't match. Could you check and tell me your last four digits again?"
 S5-number: "Sorry, could you tell me the number once more?"
+S5-notfound: "I couldn't find [digits sent, one by one]. Could you tell me the right number once more?"
 S6-account: "Thank you. One second, I'm checking your account."
 S6-outage: "Let me see if there's any network issue in your area."
 S6-line: "Everything is fine in your area. Now I'm testing your line, it'll take a moment."
