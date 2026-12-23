@@ -1,0 +1,46 @@
+{
+  "name": "raise_ticket",
+  "description": "Call this only after you have read the ticket summary back to the caller and they said a clear yes. Use it when the problem is not solved after the outage check, line test and self-fix, when the line test is fine but the caller wants a technician, or when a verified caller accepts a billing ticket. Never call it on 'maybe' or 'no'. At most once per call. All values in plain English and digits. Afterwards read the ticket ID one character at a time.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "The verified mobile number as plain digits 0-9 only, e.g. 9100000204."
+      },
+      "issue": {
+        "type": "string",
+        "description": "Exactly one of: no_internet, slow_speed, no_signal, billing, other."
+      },
+      "priority": {
+        "type": "string",
+        "description": "P1, P2 or P3. Use recommended_priority from run_line_test if there is one, else P3."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One short sentence in ENGLISH only (Latin letters), even if the caller speaks Hindi or another language. Example: 'No internet since morning; line test found fiber box not getting signal; green cable checked; still down.'"
+      }
+    },
+    "required": [
+      "mobile",
+      "issue",
+      "priority",
+      "summary"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "mobile": "%(mobile)s",
+      "issue": "%(issue)s",
+      "priority": "%(priority)s",
+      "summary": "%(summary)s"
+    },
+    "url": "${MESA_BASE_URL}/telecom/tickets",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}
