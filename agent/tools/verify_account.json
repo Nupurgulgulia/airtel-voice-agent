@@ -1,0 +1,21 @@
+{
+  "name": "verify_account",
+  "description": "Call this first, as soon as the caller has told you their 10-digit mobile number (read back and confirmed) and the last 4 digits of their account number. It verifies them and returns their name, plan, data left, plan expiry and pincode. If verified is false, ask for the last 4 digits again (only once). Never share account details before verified is true.",
+  "pre_call_message": "Thank you. One moment while I check your account.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {"type": "string", "description": "Caller's 10-digit mobile number, digits only, without +91 or 0."},
+      "account_last4": {"type": "string", "description": "Last 4 digits of the account number, digits only."}
+    },
+    "required": ["mobile", "account_last4"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {"mobile": "%(mobile)s", "account_last4": "%(account_last4)s"},
+    "url": "${MESA_BASE_URL}/telecom/accounts",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {"X-Mesa-Soft-Errors": "1"}
+  }
+}

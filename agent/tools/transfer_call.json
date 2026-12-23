@@ -1,0 +1,19 @@
+{
+  "name": "transfer_call",
+  "description": "Transfer the caller to a human colleague. Use when the caller asks for a human, verification failed twice, a tool failed twice, there is an emergency, or you cannot help. First say a 2-line summary (who, issue, what was tried), then call this.",
+  "pre_call_message": "Connecting you to a colleague now. Please stay on the line.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": {"type": "string", "description": "The call sid of the current call."}
+    },
+    "required": ["call_sid"]
+  },
+  "key": "transfer_call",
+  "value": {
+    "method": "POST",
+    "param": "{\"call_transfer_number\": \"${TRANSFER_NUMBER}\", \"call_sid\": \"%(call_sid)s\"}",
+    "url": null,
+    "api_token": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "raise_ticket",
+  "description": "Call this only after you have read the ticket summary back to the caller and they said a clear yes. Use it when the problem is not solved after the outage check, line test and self-fix, or the caller asks for a technician or a billing ticket. Never call it on 'maybe' or 'no'. Call it at most once per call. Afterwards read the ticket ID one character at a time.",
+  "pre_call_message": "I am raising a ticket for our technical team now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {"type": "string", "description": "Caller's verified 10-digit mobile number."},
+      "issue": {"type": "string", "description": "Exactly one of: no_internet, slow_speed, no_signal, billing, other."},
+      "priority": {"type": "string", "description": "P1, P2 or P3. Use recommended_priority from run_line_test if there is one, else P3."},
+      "summary": {"type": "string", "description": "One or two sentences: what the caller said and what was tried."}
+    },
+    "required": ["mobile", "issue", "priority", "summary"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {"mobile": "%(mobile)s", "issue": "%(issue)s", "priority": "%(priority)s", "summary": "%(summary)s"},
+    "url": "${MESA_BASE_URL}/telecom/tickets",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {"X-Mesa-Soft-Errors": "1"}
+  }
+}
