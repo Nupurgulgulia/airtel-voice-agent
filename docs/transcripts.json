@@ -1630,5 +1630,168 @@
    }
   ],
   "lessons": []
+ },
+ {
+  "n": 9,
+  "id": "1b27d80e",
+  "when": "23 Dec, 13:23 IST",
+  "seconds": 84,
+  "turns": [
+   {
+    "who": "aisha",
+    "text": "Hello, welcome to Airtel! Mera naam Aisha hai, main aapki AI assistant hoon. Ye call record ho rahi hai. Main aaj aapki kya help kar sakti hoon?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "mera.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "hi Aisha. mera. to.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "data nahi chal raha hai.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Achha, internet nahi chal raha hai. Don't worry, main abhi check karti hoon. Aapka Airtel mobile number bata dijiye, please?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "haan.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, please aap apna Airtel mobile number bata dijiye, main aapki madad karti hoon.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "000.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "phri.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "haan.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, main samajh nahi paayi, ek baar phir bataiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "9100000200.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "9, 1, 0, 0, 0, 0, 0, 2, 0, 0. Ye sahi number hai na?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "nahi, ye sahi number nahi hai.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, number ek baar phir se bata dijiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "haan.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91000.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Ji, phir se aap apna Airtel mobile number bata dijiye, please?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "ji roj.",
+    "dropped": false
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, main samajh nahi paayi, ek baar phir bataiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91000.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "00202.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, number ek baar phir se bata dijiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "91.",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "00.",
+    "dropped": true
+   },
+   {
+    "who": "aisha",
+    "text": "Sorry, number ek baar phir se bata dijiye?",
+    "dropped": false
+   },
+   {
+    "who": "caller",
+    "text": "ji.",
+    "dropped": true
+   },
+   {
+    "who": "caller",
+    "text": "yah.",
+    "dropped": true
+   },
+   {
+    "who": "event",
+    "text": "Participant disconnected"
+   }
+  ],
+  "lessons": []
  }
 ]

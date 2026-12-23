@@ -208,3 +208,21 @@ Fix (13:08–13:15):
 | 52 | Same, with worked examples | FAIL: still cut to 5; "48" → "And the last 5 digits?" |
 | 53 | Same after S2 reworded | PASS: 10 digits read back at once; "48" → "And the rest?"; "21" → verify, Rohit; no data read-out; outage line in one reply |
 | 54 | Hinglish 5+5 | PASS: "Okay, 9 1 0 0 0. Ab baaki 5 digits?" |
+
+## Final round (13:20–13:35): two objectives only
+Objectives: (1) verify_account receives exactly 9100000204 and 3388 on a voice call; (2) no digit loop: the mobile number is asked at most 3 times and the last 4 at most 2 times, then handoff.
+
+v11 (13:20): every rule about parts, halves, counting, "aage boliye" and echo deleted from the prompt and the tool descriptions. One number rule: ask once, accept it in any form, read back all digits heard, yes → move on, no → "Sorry, number ek baar phir se bata dijiye?"; limits 3 (mobile) and 2 (last 4) → handoff. Linear delay 900 ms, 3 words to interrupt. Endpointing not changed: Sarvam saaras:v4 decides end of turn itself.
+
+| Run | Test | Result |
+|---|---|---|
+| 55 | Chat, v11: full number, "haan", 3388, cable not found, ticket, goodbye | PASS (ticket question asked twice in one reply; one English "Oh no, that's annoying") |
+| Voice 7 (`1b27d80e`, 13:23), v11 | Author's call, 9100000204 / 3388 | **FAIL, objectives 1 and 2.** Transcribed: "haan", "9100000200" (one digit wrong, read back, caller said no), then "91", "000", "91000", "00202" were heard but marked *not sent*: Aisha had started replying 0.9 s after the first piece, and single short pieces said over her are dropped (below 3 words). She kept receiving half a number and asked again 5 times; the 3-attempt limit was not kept. Caller hung up. |
+
+v12 (13:25): one fix: linear delay 900 → 1,200 ms so pieces of a number join before she replies.
+
+| Voice 8, v12 | Author's call | Could not be made: the web widget said "All lines are busy" (Bolna's 2-call limit; nothing was running on the API side). Not tested. |
+
+**Status at hard stop: objective 1 and 2 not proven on voice.** In chat both pass. On voice the remaining cause is turn-taking, not the prompt: the transcriber ends the turn at each pause, Aisha answers the first piece, and the rest is dropped while she speaks. Next options (not done, out of time): 1 word to interrupt during the number step only, a transcriber with configurable endpointing (e.g. Deepgram nova-3 multi, 700 ms), or asking callers to say the number without pauses.
+
+Latency, voice calls 3–7 (73 turns, caller stops → Aisha speaks): median 1,473 ms, p95 3,700 ms (small sample), worst 14,575 ms (a turn chaining several tool calls). STT median 242 ms, LLM median 824 ms, voice first audio median 193 ms.
