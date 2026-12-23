@@ -6,7 +6,7 @@
     "properties": {
       "mobile": {
         "type": "string",
-        "description": "The verified 10-digit mobile number as plain digits 0-9 only, e.g. 9100000204."
+        "description": "The verified mobile number as plain digits 0-9 only, e.g. 9100000204."
       },
       "issue": {
         "type": "string",

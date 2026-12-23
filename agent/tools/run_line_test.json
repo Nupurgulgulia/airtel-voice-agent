@@ -6,7 +6,7 @@
     "properties": {
       "mobile": {
         "type": "string",
-        "description": "Caller's verified 10-digit mobile number."
+        "description": "Caller's verified mobile number."
       }
     },
     "required": [

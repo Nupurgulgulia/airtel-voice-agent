@@ -99,7 +99,7 @@
           "hangup_after_LLMCall": true,
           "call_cancellation_prompt": "You decide whether this Airtel support call is complete and should be hung up now. Answer yes ONLY if one of these is true: (1) the assistant's LAST message was a complete handoff message that gave the reason and said the caller is being passed to a human colleague; (2) the assistant's last message told the caller to call 112 for an emergency; (3) the assistant asked whether there is anything else it can help with, and the caller said no, nothing else, that's all, thank you, bye, nahi, bas, nahi bas, dhanyavaad, thank you, theek hai or similar; (4) the assistant has already said goodbye or 'Thank you for calling Airtel. Take care!'. Answer no in every other case, including when the assistant asked a question that is still unanswered, a tool is running, the caller is trying a self-fix, or the caller is still describing a problem.",
           "call_hangup_message": null,
-          "incremental_delay": 1200,
+          "incremental_delay": 900,
           "number_of_words_for_interruption": 3,
           "backchanneling": false,
           "ambient_noise": false,
