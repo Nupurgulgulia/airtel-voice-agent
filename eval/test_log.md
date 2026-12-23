@@ -109,3 +109,28 @@ Rollback tag: `v3-before-latency`.
 | 38 | Human request | Handoff line OK, but summary said the number was verified (it wasn't) | **FAIL** | Prompt: summary only states what really happened |
 | 39 | Full ticket flow + "shayad" | "shayad" → S8-unsure, no ticket; "haan, kar do" → ticket; no extra "kya ab chal raha hai?" | PASS | — |
 | 40 | Wrong digits twice (re-run after fix) | 2nd miss → S10-digits + true summary | PASS | — |
+
+### Voice call 2 (web call `e975a190`, 12:21, 212 s): after the v4 settings
+| Step | Median | p95* | Worst | vs before (median) |
+|---|---|---|---|---|
+| Speech to text | 250 ms | 337 ms | 347 ms | 306 → 250 |
+| LLM (start → text to voice) | 815 ms | 2,028 ms | 20,285 ms† | 831 → 815 |
+| Voice first audio | 195 ms | 273 ms | 708 ms | 179 → 195 |
+| **Total (caller stops → Aisha speaks)** | **1,285 ms** | **2,223 ms** | **20,993 ms†** | 1,342 → 1,285 |
+
+*19 turns, small sample. †One turn while the ticket was raised: Bolna played its own English filler "Just give me a moment, I'll be back with you." because there was no waiting line for raise_ticket.
+
+**What the author heard, and why (from the transcript):**
+| Problem | Cause | Fix (12:30) |
+|---|---|---|
+| Cut off after ~5 digits, had to repeat the number 5 times | saaras:v4 ends the turn at each pause between digit groups; after only 450 ms Aisha answered "Ji, aage boliye", which talked over the caller, and she did not join the pieces | Linear delay 450 → 1,000 ms (Bolna's endpointing setting doesn't apply to saaras:v4); prompt joins digits across messages; "Ji, aage boliye" at most once, then only "Ji." |
+| Repeating herself | "Ji, aage boliye" said 6 times; "Kya main number repeat karoon?" asked twice | Never repeat a sentence or question already said; if unanswered, move on |
+| English filler before the ticket | No waiting line for raise_ticket | New S6-ticket line "Ek second, main aapka ticket raise kar rahi hoon." |
+| Skipped the ticket summary; gave own cable advice ("usually…") | — | Cable not found → straight to S8-ask; S8-ask always said in full |
+| Handoff without the summary | Model dropped the separate summary line | Summary joined onto every S10 line |
+| ✅ Auto hang-up after the handoff worked on voice, and the final line "Thank you for calling Airtel. Take care!" played | | |
+
+| Run | Scenario (chat) | Result |
+|---|---|---|
+| 41 | Number in pieces ("91000" + "00204"), cable not found, ticket, then human | Pieces joined and read back correctly; one "Ji, aage boliye"; S6-ticket said; S8-ask in full; handoff line **without** summary → fixed by joining summary into S10 lines |
+Handoff-summary-in-S10 fix deployed 12:33; chat re-check blocked (Bolna chat stuck on 'Please wait'), to be confirmed in voice call 3.
