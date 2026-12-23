@@ -226,3 +226,8 @@ v12 (13:25): one fix: linear delay 900 → 1,200 ms so pieces of a number join b
 **Status at hard stop: objective 1 and 2 not proven on voice.** In chat both pass. On voice the remaining cause is turn-taking, not the prompt: the transcriber ends the turn at each pause, Aisha answers the first piece, and the rest is dropped while she speaks. Next options (not done, out of time): 1 word to interrupt during the number step only, a transcriber with configurable endpointing (e.g. Deepgram nova-3 multi, 700 ms), or asking callers to say the number without pauses.
 
 Latency, voice calls 3–7 (73 turns, caller stops → Aisha speaks): median 1,473 ms, p95 3,700 ms (small sample), worst 14,575 ms (a turn chaining several tool calls). STT median 242 ms, LLM median 824 ms, voice first audio median 193 ms.
+
+### After the stop: widget fixed, voice call 9 (`b8ff1fb0`, 13:44)
+- "All lines are busy" was the widget key's limit of 10 calls per visitor per day, not Bolna capacity. Raised to 30 per visitor per day and 5 at once in the Bolna dashboard.
+- Call 9, v12: **FAIL.** "910" reached Aisha; "0000020" was said while she replied and was dropped (*not sent*). Final number heard as 91000000204 (one extra zero); read back, caller said yes, verify_account got 11 digits → not found. Aisha then lost the thread and restarted from "kya problem aa rahi hai?".
+- v13 (13:46): words to interrupt 3 → 1 so no piece of a number is dropped (risk: room noise can cut her off again); on "not found" she reads back the digits she sent (S5-notfound) so the caller can hear the mistake, and never restarts the call. Not yet voice-tested.
