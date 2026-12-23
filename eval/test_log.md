@@ -165,3 +165,18 @@ Fix (12:45–12:52):
 |---|---|---|
 | 44 | "How are you?" + English caller (before the English lines) | Small talk PASS; FAIL on language: Hinglish script lines mixed into English replies |
 | 45 | Same after fix, then "ab hindi mein baat karo", "nahi chal raha abhi bhi" | PASS: warm small talk, English all the way to the line test, switched to Hinglish on request, ticket question in Hinglish, no mixing |
+
+### Voice call 5 (web call `047cf22e`, 12:52)
+What the author heard: number still not taken in full; the voice "breaks like a bad line" and restarts ~2 s later; Aisha started a sentence then said "Sorry, main samajh nahi paayi".
+Cause (from the transcript): with 1 word enough to interrupt, every stray sound ("haan", "Xstream", "pin code", "Yes", partly Aisha's own echo) cut her off mid-word, and she then restarted the sentence. Those fragments were also passed to her as replies, so she answered noise with "didn't understand". The number arrived as odd pieces ("19000", "1950", "200204").
+
+Fix (12:58–13:03):
+- Number in two halves (author's design): S2 asks for the first 5 digits, S2b repeats them and asks for the last 5, S3 reads all 10 back in the caller's language. Wrong-count half → ask for that half again.
+- Words to interrupt 1 → 3 (the course's fallback when echo or "hmm" stops her), so single words and noise no longer cut her off.
+- Noise rule: short fragments never get "didn't understand"; she repeats the question in a few words and keeps the digits she already has.
+
+| Run | Scenario (chat) | Result |
+|---|---|---|
+| 46 | Hinglish 5+5 with "pin code" between halves | Halves joined and read back correctly, but "pin code" got "Sorry, main samajh nahi paayi" → stricter noise rule |
+| 47 | English 5+5 | PASS: "Okay, 9 1 0 0 0. And the last 5 digits?" → all 10 read back in English |
+| 48 | Hinglish 5+5 with "pin code" (after fix) | PASS: "Ji, baaki 5 digits?", first half kept, 10 digits read back |

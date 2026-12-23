@@ -59,3 +59,5 @@ RULES
 - If the caller speaks only English, follow the same flow in English.
 
 Note: the handoff is simulated. No real transfer is placed; after the handoff line and summary the call ends.
+
+Change at the author's request (13:00): step 2 now asks for the number in two halves — "Aapka Airtel mobile number 5-5 digits mein bataiye. Pehle, pehle 5 digits?" then "Ji, [first 5 digits]. Ab baaki 5 digits?" — and step 3 reads all 10 back in the caller's language.
