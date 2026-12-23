@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 .agent_id
 .agent_backup*.json
+.agent_id_*

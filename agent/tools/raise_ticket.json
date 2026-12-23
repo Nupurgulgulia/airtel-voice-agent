@@ -7,7 +7,7 @@
     "properties": {
       "mobile": {
         "type": "string",
-        "description": "Caller's verified 10-digit mobile number."
+        "description": "The verified 10-digit mobile number as plain digits 0-9 only, e.g. 9100000204."
       },
       "issue": {
         "type": "string",
@@ -19,7 +19,7 @@
       },
       "summary": {
         "type": "string",
-        "description": "One or two sentences: what the caller said and what was tried."
+        "description": "One short sentence in ENGLISH only (Latin letters), even if the caller speaks Hindi or another language. Example: 'No internet since morning; line test found fiber box not getting signal; green cable checked; still down.'"
       }
     },
     "required": [

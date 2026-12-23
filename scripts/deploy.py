@@ -69,11 +69,24 @@ def call(method, path, key, body=None):
 
 
 def main():
+    global ID_FILE
     env = load_env()
+    # Test copies: --copy NAME uses its own id file and agent name, never the live agent.
+    # --set KEY=VALUE overrides a .env value for this run only (e.g. a wrong MESA_API_KEY).
+    args = sys.argv[1:]
+    for i, a in enumerate(args):
+        if a == "--set":
+            k, v = args[i + 1].split("=", 1)
+            env[k.upper()] = v
+    copy_name = args[args.index("--copy") + 1] if "--copy" in args else None
+    if copy_name:
+        ID_FILE = ROOT / f".agent_id_{copy_name}"
     key = env.get("BOLNA_API_KEY")
     if not key:
         raise SystemExit("BOLNA_API_KEY missing in .env")
     body = build(env)
+    if copy_name:
+        body["agent_config"]["agent_name"] += f" [TEST COPY: {copy_name}]"
     if "--dry-run" in sys.argv:
         text = json.dumps(body, indent=2)
         for v in (key, env.get("TRANSFER_NUMBER")):

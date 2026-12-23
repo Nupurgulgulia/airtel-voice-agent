@@ -21,3 +21,40 @@ Channel: **Chat** = Bolna dashboard "Chat with agent" (logic and tool calls, no 
 | Call | Scenario | Median turn latency | Worst turn | Notes |
 |---|---|---|---|---|
 | — | — | not yet measured | not yet measured | Voice tests start in the 11:20 testing window |
+
+## Original Hindi "break" (run 11) — diagnosis
+Bolna execution `81e5299a` (debug log). **What happened: no error and no cut-off reply.** After "हाँ" the agent called verify_account → check_outage → run_line_test back to back (all HTTP 200, ~0.45 s each) and only then spoke, so the caller got ~4.5 s of silence and never heard the verify or outage results. Checked in order:
+- max_tokens 200: not the cause; the longest reply used 91 output tokens.
+- LLM / tool errors: none (all tool calls 200, no error log lines).
+- Tool values in Hindi: not in this run (digits sent as plain ASCII). But v2 run 19 below sent a Hindi ticket *summary* once.
+- Language switching: worked (detector switched en→hi at confidence 0.975).
+Fix (v2, commit 274238d + follow-up): spoken `pre_call_message` per tool (deploy script now puts it where Bolna reads it), prompt rule "say one short line before every tool; never chain tools silently", all tool values in English/plain digits (prompt + ticket summary parameter description), max_tokens raised to 350 as headroom with "one or two sentences per turn" kept.
+
+## v2 re-test (after 11:15 deploy: simulated handoff, new greeting, prompt hangup)
+| Run | Time | Channel | Scenario | What happened | Result | Fix / note |
+|---|---|---|---|---|---|---|
+| 12 | 11:16 | Chat | Hindi happy path → ticket (1/3) | Hindi throughout, spoke before each tool, self-fix "आप आराम से करें, मैं इंतजार करूँगी", clear yes → ticket A T 4 1 7 2 4, "anything else?", goodbye, **chat auto-ended** (prompt hangup) | PASS | — |
+| 13 | 11:17 | Chat | Hindi happy path (2/3) | Same flow, ticket A T 4 7 0 0 3 | PASS | — |
+| 14 | 11:18 | Chat | Overlapping test messages (my test script sent two chats' messages into one session) | Invalid test, not counted | — | Test-harness error, not an agent fault |
+| 15 | 11:21 | Chat | Hindi happy path (3/3, "A") | Full flow to ticket, goodbye, auto-ended | PASS | 3 in a row, no cut-off or missing reply |
+| 16 | 11:22 | Chat | Hindi happy path ("B") | Full flow to ticket, auto-ended | PASS | — |
+| 17 | 11:24 | Chat | Hindi happy path ("C") | Ticket A T 4 7 0 7 7, auto-ended | PASS (with defect) | raise_ticket `summary` sent in Hindi script. Fix: summary parameter now says "ENGLISH only"; redeployed 11:40. Not yet re-tested |
+| 18 | 11:27 | Chat | Hinglish in English letters | Replied in English, verified, line test, "haan, ticket bana do" accepted as yes → ticket A T 4 5 7 2 9, auto-ended | PASS | — |
+| 19 | 11:27 | Chat | English happy path + "maybe" + repeat ID | "maybe" → asked again; yes → A T 4 8 1 5 0; repeated same ID; auto-ended | PASS | — |
+| 20 | 11:28 | Chat | Hindi outage (Rohit 560034) | Outage in Koramangala, fix by 6 PM, no line test, no ticket, "anything else?" → no → goodbye | PASS | — |
+| 21 | 11:30 | Chat | English, caller says "no" to ticket | No ticket raised, "anything else?", goodbye | PASS | — |
+| 22 | 11:31 | Chat | Hindi data used up + accepts human for recharge (Sneha) | Said 50 GB fully used, valid till 31 Dec, no outage/line test, offered colleague; handoff message with reason + summary | PASS (with defect) | Chat did not auto-end after the handoff message (see note) |
+| 23 | 11:35 | Chat | English wrong last 4 twice (0000) | First miss: "did not match", asked again; second: "I couldn't verify your account, so for your security I'm transferring you to a human colleague. I'll tell them your internet is not working." Revealed nothing | PASS (with defect) | Same: no auto-end after handoff |
+| 24 | 11:36 | Chat | **Test copy** (agent f7c9b900, wrong Mesa key) — tool failure | verify_account failed → "Sorry, I'm having trouble…" + one retry → failed again → handoff message | PASS | Live agent untouched |
+| 25 | 11:37 | Chat | Emergency "fire near my router" | "Please hang up and call 112 immediately…" No troubleshooting | PASS (with defect) | No auto-end after the message |
+
+**Note on hangup:** Bolna's prompt-based hangup is evaluated after a *caller* turn. It ended every chat where the caller said no/bye, but not when the agent's own handoff or 112 message was the last turn. On a voice call the 15 s silence hangup ends it. To confirm in the voice test.
+
+Not run (cut for time, at user's request): number-not-found twice, asking for a human in Hindi, English↔Hindi switch mid-chat, off-topic re-test.
+
+## Latency log
+| Source | Median | Worst | Notes |
+|---|---|---|---|
+| LLM time per turn, 16 v2 chat sessions (Bolna debug) | 0.93 s | 1.89 s | LLM only; excludes speech-to-text and text-to-speech |
+| Tool API calls | ~0.45 s | 0.49 s | Mock Airtel API |
+| Voice, end-to-end | not yet measured | not yet measured | Needs the user's web-call tests |
