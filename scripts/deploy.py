@@ -48,6 +48,9 @@ def build(env):
             continue
         t = json.loads(fill(raw, env))
         value = t.pop("value")
+        # Bolna reads the spoken "one moment" line from tools_params, not from tools[]
+        if t.get("pre_call_message"):
+            value["pre_call_message"] = t["pre_call_message"]
         tools.append(t)
         params[t["name"]] = value
     cfg["agent_config"]["tasks"][0]["tools_config"]["api_tools"] = {"tools": tools, "tools_params": params}

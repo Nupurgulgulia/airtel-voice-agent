@@ -1,12 +1,21 @@
 {
   "agent_config": {
     "agent_name": "Airtel Internet Support - Aisha",
-    "agent_welcome_message": "Hello, I'm Aisha, Airtel's AI assistant for internet support. You can speak in English or Hindi. Please tell me your 10-digit Airtel mobile number.",
+    "agent_welcome_message": "Hi, you've reached Airtel internet support. I'm an AI assistant. What's going wrong today?",
     "agent_type": "other",
     "tasks": [
       {
         "task_type": "conversation",
-        "toolchain": {"execution": "parallel", "pipelines": [["transcriber", "llm", "synthesizer"]]},
+        "toolchain": {
+          "execution": "parallel",
+          "pipelines": [
+            [
+              "transcriber",
+              "llm",
+              "synthesizer"
+            ]
+          ]
+        },
         "tools_config": {
           "llm_agent": {
             "agent_type": "simple_llm_agent",
@@ -14,7 +23,7 @@
             "llm_config": {
               "provider": "openai",
               "model": "gpt-4.1-mini",
-              "max_tokens": 200,
+              "max_tokens": 350,
               "temperature": 0.2
             }
           },
@@ -30,24 +39,55 @@
           },
           "synthesizer": {
             "provider": "sarvam",
-            "provider_config": {"voice": "Suhani", "voice_id": "suhani", "model": "bulbul:v3", "language": "en"},
+            "provider_config": {
+              "voice": "Suhani",
+              "voice_id": "suhani",
+              "model": "bulbul:v3",
+              "language": "en"
+            },
             "stream": true,
             "buffer_size": 200,
             "audio_format": "wav"
           },
-          "input": {"provider": "plivo", "format": "wav"},
-          "output": {"provider": "plivo", "format": "wav"},
+          "input": {
+            "provider": "plivo",
+            "format": "wav"
+          },
+          "output": {
+            "provider": "plivo",
+            "format": "wav"
+          },
           "multilingual_config": {
             "enabled": true,
             "active_language": "en",
             "languages": {
               "en": {
-                "transcriber": {"language": "en"},
-                "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Suhani", "voice_id": "suhani", "model": "bulbul:v3", "language": "en"}}
+                "transcriber": {
+                  "language": "en"
+                },
+                "synthesizer": {
+                  "provider": "sarvam",
+                  "provider_config": {
+                    "voice": "Suhani",
+                    "voice_id": "suhani",
+                    "model": "bulbul:v3",
+                    "language": "en"
+                  }
+                }
               },
               "hi": {
-                "transcriber": {"language": "hi"},
-                "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "Suhani", "voice_id": "suhani", "model": "bulbul:v3", "language": "hi"}}
+                "transcriber": {
+                  "language": "hi"
+                },
+                "synthesizer": {
+                  "provider": "sarvam",
+                  "provider_config": {
+                    "voice": "Suhani",
+                    "voice_id": "suhani",
+                    "model": "bulbul:v3",
+                    "language": "hi"
+                  }
+                }
               }
             }
           },
@@ -55,10 +95,17 @@
         },
         "task_config": {
           "hangup_after_silence": 15,
-          "call_terminate": 600
+          "call_terminate": 600,
+          "hangup_after_LLMCall": true,
+          "call_cancellation_prompt": "You decide whether this Airtel support call is complete and should be hung up now. Answer yes ONLY if one of these is true: (1) the assistant's LAST message was a complete handoff message that gave the reason and said the caller is being passed to a human colleague; (2) the assistant's last message told the caller to call 112 for an emergency; (3) the assistant asked whether there is anything else it can help with, and the caller said no, nothing else, that's all, thank you, bye, nahi, bas, dhanyavaad or similar; (4) the assistant has already said goodbye. Answer no in every other case, including when the assistant asked a question that is still unanswered, a tool is running, the caller is trying a self-fix, or the caller is still describing a problem.",
+          "call_hangup_message": null
         }
       }
     ]
   },
-  "agent_prompts": {"task_1": {"system_prompt": "@prompt.md"}}
+  "agent_prompts": {
+    "task_1": {
+      "system_prompt": "@prompt.md"
+    }
+  }
 }
