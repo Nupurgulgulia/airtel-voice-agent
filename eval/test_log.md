@@ -58,3 +58,21 @@ Not run (cut for time, at user's request): number-not-found twice, asking for a 
 | LLM time per turn, 16 v2 chat sessions (Bolna debug) | 0.93 s | 1.89 s | LLM only; excludes speech-to-text and text-to-speech |
 | Tool API calls | ~0.45 s | 0.49 s | Mock Airtel API |
 | Voice, end-to-end | not yet measured | not yet measured | Needs the user's web-call tests |
+
+## v3 — author's Hinglish script (deployed 11:43, Roman letters from 11:47)
+Script source: `agent/script_hinglish.md`. Calls now open with "Hello, welcome to Airtel! Mera naam Aisha hai…". Limit agreed with the author: 10 chats.
+
+| Run | Time | Version | Scenario | What happened | Result | Fix / note |
+|---|---|---|---|---|---|---|
+| 26 | 11:44 | Devanagari | Full ticket flow (Kiran) | Script lines used, but read out plan/data after verify, asked "Kya ab internet chal raha hai?" after the caller had already said it wasn't, and filled the ticket line with English words | PASS (with defects) | Author asked for Roman letters instead of Devanagari; prompt rewritten in Roman Hinglish with first name only, dates as "31 December", brackets filled in Hinglish |
+| 27 | 11:44 | Devanagari | Data used up + accepts recharge human (Sneha) | S7-data with 50 GB, plan date, then S10-recharge + summary | PASS (with defect) | Date read as "2026-12-31" → fixed (dates as day + month) |
+| 28 | 11:46 | Devanagari | Wrong digits once | Stopped when the script switched to Roman | Not counted | — |
+| 29 | 11:46 | Devanagari | Human request | Stopped when the script switched to Roman | Not counted | — |
+| 30 | 11:48 | Roman | Full ticket flow (Devanagari caller input) | Replied in Roman Hinglish throughout; number read back; still asked S7-working after "nahi chal raha"; clear yes → ticket A T 4 8 3 0 3, 24 hours, "Kya main number repeat karoon?" | PASS (with defect) | Prompt fix 11:53: ask S7-working only if the caller hasn't already said; don't read out plan after verify. Not re-tested in chat (10-chat limit) |
+| 31 | 11:49 | Roman | Wrong digits once, then correct | S5-digits, then verified with 3388, outage + line test lines, caller said fixed → S11-close → S11-final | PASS | — |
+| 32 | 11:49 | Roman | Outage (Rohit) | S7-outage: Koramangala, fiber cut, fixed by 6 PM; close + final message | PASS (with defect) | Cause/time pasted in English ("fiber cut on the main line", "6 PM today") → prompt fix: say in simple Hinglish, keep times in English |
+| 33 | 11:51 | Roman | Human request mid-call | S10-asks + summary, nothing asked after | PASS | — |
+| 34 | 11:52 | Roman | Wrong digits twice (Sneha 0000 ×2) | S5-digits, then S10-digits + summary, revealed nothing | PASS | — |
+| 35 | 11:53 | Roman | English-only caller | Switched to the English lines from the first reply; number read back; S6 lines before tools; self-fix line | PASS (partial: logged up to the self-fix step) | — |
+
+All 8 counted chats finished with no cut-off or missing reply. The three prompt fixes at 11:53 still need checking in the author's voice test.

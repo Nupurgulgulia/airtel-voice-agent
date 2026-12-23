@@ -1,7 +1,6 @@
 {
   "name": "raise_ticket",
   "description": "Call this only after you have read the ticket summary back to the caller and they said a clear yes. Use it when the problem is not solved after the outage check, line test and self-fix, when the line test is fine but the caller wants a technician, or when a verified caller accepts a billing ticket. Never call it on 'maybe' or 'no'. At most once per call. All values in plain English and digits. Afterwards read the ticket ID one character at a time.",
-  "pre_call_message": "I am raising a ticket for our technical team now.",
   "parameters": {
     "type": "object",
     "properties": {

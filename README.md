@@ -13,7 +13,8 @@ Inbound Bolna voice agent for the Mesa School MRS #4 case study: a customer call
 ## What is in this repo (the "one pager" folder)
 | File | What it is |
 |---|---|
-| `agent/prompt.md` | The system prompt |
+| `agent/prompt.md` | The system prompt: rules, call flow, and the Hinglish script in Roman letters (with an English line for English-only callers) |
+| `agent/script_hinglish.md` | The author's Hindi script in English letters, used word for word in the prompt |
 | `agent/tools/*.json` | The 4 API tools (verify_account, check_outage, run_line_test, raise_ticket), in the brief's paste-into-Bolna format. `${...}` values are filled from a local `.env` that is never committed. |
 | `agent/config.json` | Agent settings: LLM, speech-to-text, text-to-speech, English + Hindi |
 | `scripts/deploy.py` | Standard-library script that creates/updates the agent through the Bolna API |
@@ -21,7 +22,7 @@ Inbound Bolna voice agent for the Mesa School MRS #4 case study: a customer call
 | `docs/deck.html` | 10-slide pitch deck |
 
 ## Stack
-- **Speech to text:** Sarvam `saaras:v4` (English + Hindi, Bolna switches language automatically)
+- **Speech to text:** Sarvam `saaras:v4` (calls open in Hindi; Bolna switches to English automatically if the caller speaks English)
 - **LLM:** OpenAI `gpt-4.1-mini`, temperature 0.2, short replies
 - **Text to speech:** Sarvam `bulbul:v3`, voice Suhani (English and Hindi)
 - **Tools:** mock Airtel API (`/v1/telecom/accounts`, `/outages`, `/line-test`, `/tickets`) with `X-Mesa-Soft-Errors: 1` so error messages reach the agent
